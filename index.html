@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>India Toilet Soap (HS 340111) — Export Market Selection & Financial Feasibility Model</title>
+<style>
+  :root {
+    --navy-950: #091124;
+    --navy-900: #0f172a;
+    --navy-800: #1e293b;
+    --navy-700: #1e3a8a;
+    --teal-600: #0d9488;
+    --teal-500: #14b8a6;
+    --teal-50: #f0fdfa;
+    --amber-600: #d97706;
+    --amber-50: #fffbeb;
+    --rose-600: #e11d48;
+    --rose-50: #fff1f2;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-500: #64748b;
+    --slate-700: #334155;
+    --slate-900: #0f172a;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-900);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-700) 100%);
+    color: #fff;
+    padding: 18px 28px;
+    border-bottom: 3px solid var(--teal-500);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  .badge-hs {
+    background: rgba(20, 184, 166, 0.2);
+    border: 1px solid var(--teal-500);
+    color: #5eead4;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .brand-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; }
+  .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 7px; font-weight: 600; font-size: 12.5px;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease;
+  }
+  .btn-teal { background: var(--teal-600); color: #fff; }
+  .btn-teal:hover { background: #0f766e; }
+  .btn-outline-light { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.25); }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.16); }
+  .btn-secondary { background: #fff; color: var(--slate-700); border-color: var(--slate-300); }
+  .btn-secondary:hover { background: var(--slate-100); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* Navigation Tabs */
+  nav.step-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0 28px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-tab {
+    padding: 13px 15px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-500);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .step-tab:hover { color: var(--navy-900); background: var(--slate-50); }
+  .step-tab.active { color: var(--navy-700); border-bottom-color: var(--teal-600); background: #f8fafc; }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--slate-200); color: var(--slate-700);
+    font-size: 11px; font-weight: 700;
+  }
+  .step-tab.active .step-num { background: var(--teal-600); color: #fff; }
+
+  /* Main Layout Grid */
+  .workspace {
+    max-width: 1480px;
+    margin: 22px auto;
+    padding: 0 24px 48px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Cards & Sections */
+  .card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--navy-900); }
+  .card-subtitle { font-size: 12.5px; color: var(--slate-500); margin-top: 2px; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .kpi-box.highlight {
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border-color: #99f6e4;
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--slate-500); }
+  .kpi-val { font-size: 21px; font-weight: 800; color: var(--navy-900); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--slate-500); }
+
+  /* Alerts & Pills */
+  .alert {
+    padding: 12px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+  .alert-amber { background: var(--amber-50); border-color: var(--amber-600); color: #78350f; }
+  .alert-teal { background: var(--teal-50); border-color: var(--teal-600); color: #115e59; }
+  .alert-rose { background: var(--rose-50); border-color: var(--rose-600); color: #881337; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600;
+  }
+  .pill-teal { background: #ccfbf1; color: #115e59; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-rose { background: #ffe4e6; color: #9f1239; }
+  .pill-slate { background: var(--slate-200); color: var(--slate-700); }
+  .pill-navy { background: #dbeafe; color: #1e3a8a; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--slate-100); color: var(--slate-700); font-weight: 700;
+    text-align: left; padding: 10px 11px; border-bottom: 2px solid var(--slate-200);
+    white-space: nowrap; font-size: 12px;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+  tr:hover td { background: #f8fafc; }
+  tr.row-selected td { background: #f0fdfa !important; font-weight: 600; }
+  tr.row-india td { background: #eff6ff; font-weight: 700; }
+
+  /* Inputs & Controls */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600; color: var(--slate-700); margin-bottom: 5px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--slate-300);
+    border-radius: 6px; font-size: 13px; color: var(--slate-900); background: #fff;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  }
+  .slider-row {
+    display: grid; grid-template-columns: 185px 1fr 56px; align-items: center; gap: 12px;
+    padding: 8px 0; border-bottom: 1px solid var(--slate-100);
+  }
+  input[type="range"] { accent-color: var(--teal-600); width: 100%; cursor: pointer; }
+
+  /* Sticky Summary Sidebar */
+  aside.summary-panel {
+    position: sticky;
+    top: 64px;
+    background: var(--navy-900);
+    color: #f8fafc;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--navy-800);
+  }
+  .aside-title {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: #5eead4; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .aside-target-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .aside-country { font-size: 18px; font-weight: 800; color: #fff; }
+  .aside-metric {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.09);
+    font-size: 12.5px;
+  }
+  .aside-metric span:first-child { color: #94a3b8; }
+  .aside-metric strong { font-size: 13.5px; color: #fff; font-variant-numeric: tabular-nums; }
+  .aside-stress {
+    margin-top: 14px;
+    background: rgba(225, 29, 72, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 8px;
+    padding: 11px 13px;
+  }
+  .aside-stress-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #fda4af; margin-bottom: 6px; }
+
+  /* Progress Bar */
+  .bar-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--teal-600); border-radius: 999px; transition: width 0.25s ease; }
+
+  /* SVG Chart Container */
+  .chart-box { width: 100%; overflow-x: auto; padding: 8px 0; }
+  svg.chart { width: 100%; height: auto; display: block; }
+  .hidden { display: none !important; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-title">
+      India Toilet Soap Export Strategy &amp; Financial Feasibility Model
+      <span class="badge-hs">ITC-HS 340111</span>
+    </div>
+    <div class="brand-sub">Empirical Trade Intelligence (2016–2025) &bull; Multi-Criteria Market Scoring &bull; Unit Economics &amp; Stress Simulation</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline-light" onclick="exportScorecardCSV()">&#8681; Export Scorecard (.CSV)</button>
+    <button class="btn btn-teal" onclick="exportPlanMarkdown()">&#8681; Download Export Plan (.MD)</button>
+  </div>
+</header>
+
+<nav class="step-bar" id="stepNav">
+  <button class="step-tab active" data-step="1" onclick="setStep(1)"><span class="step-num">1</span> Classification</button>
+  <button class="step-tab" data-step="2" onclick="setStep(2)"><span class="step-num">2</span> India Baseline</button>
+  <button class="step-tab" data-step="3" onclick="setStep(3)"><span class="step-num">3</span> Market Shortlist</button>
+  <button class="step-tab" data-step="4" onclick="setStep(4)"><span class="step-num">4</span> Scorecard</button>
+  <button class="step-tab" data-step="5" onclick="setStep(5)"><span class="step-num">5</span> Supply &amp; Competitors</button>
+  <button class="step-tab" data-step="6" onclick="setStep(6)"><span class="step-num">6</span> Tariffs, NTMs &amp; Finance</button>
+  <button class="step-tab" data-step="7" onclick="setStep(7)"><span class="step-num">7</span> Plan Summary</button>
+</nav>
+
+<div class="workspace">
+  <main id="mainContent">
+
+    <!-- STEP 1: PRODUCT CLASSIFICATION -->
+    <section id="step-1" class="step-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 1: Product Classification &amp; Export Policy Verification</div>
+            <div class="card-subtitle">Source: <code>Indian Export tariff classification.pdf</code> (ITC-HS 6-Digit Schedule)</div>
+          </div>
+          <span class="pill pill-teal">Verified 6-Digit HS</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight">
+            <div class="kpi-label">ITC-HS 6-Digit Code</div>
+            <div class="kpi-val">340111</div>
+            <div class="kpi-sub">Chapter 34 &bull; Heading 3401</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Product Category</div>
+            <div class="kpi-val" style="font-size:17px;">Cosmetics &amp; Toiletries</div>
+            <div class="kpi-sub">Official PDF Product Group</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">8-Digit Tariff Line</div>
+            <div class="kpi-val" style="font-size:16px; color:var(--amber-600);">Not in PDF</div>
+            <div class="kpi-sub">Requires DGFT ITC(HS) Schedule 2 check</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Export Policy Status</div>
+            <div class="kpi-val" style="font-size:16px; color:var(--amber-600);">Unverified in Files</div>
+            <div class="kpi-sub">Confirm Free / Restricted status on DGFT</div>
+          </div>
+        </div>
+
+        <div class="alert alert-amber">
+          <strong>Classification &amp; Policy Audit Notice:</strong> <code>Indian Export tariff classification.pdf</code> enumerates 2,045 six-digit ITC-HS codes and contains <strong>zero 8-digit national tariff lines</strong> and no DGFT export policy column. While toilet soaps under <code>340111</code> are standard commercial exports (typically bifurcated in Indian 8-digit customs schedules into medicated vs. non-medicated toilet soaps), exact 8-digit sub-classification and RoDTEP/policy eligibility must be verified against the current DGFT Schedule before customs filing.
+        </div>
+
+        <div class="card" style="background:var(--slate-50); margin-bottom:16px;">
+          <div style="font-weight:700; margin-bottom:6px; color:var(--navy-900);">Official ITC-HS 340111 Description (Verbatim from Uploaded PDF)</div>
+          <p style="color:var(--slate-700); font-size:13.5px;">
+            &ldquo;Soap and organic surface-active products and preparations, in the form of bars, cakes, moulded pieces or shapes, and paper, wadding, felt and nonwovens, impregnated, coated or covered with soap or detergent : <strong>-- For toilet use (including medicated products)</strong>&rdquo;
+          </p>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:16px;">
+          <div class="field">
+            <label>Working 8-Digit Indian Sub-Line (User Selection)</label>
+            <select id="hs8Select" onchange="state.hs8Code = this.value; renderAll();">
+              <option value="340111 (6-Digit Baseline — 8-Digit Unspecified)">340111 (6-Digit Baseline — 8-Digit Unspecified)</option>
+              <option value="34011110 — Medicated Toilet Soap (User Assumed)">34011110 — Medicated Toilet Soap (User Assumed)</option>
+              <option value="34011190 — Other Toilet Soap Bars/Cakes (User Assumed)">34011190 — Other Toilet Soap Bars/Cakes (User Assumed)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Product Positioning &amp; Formulation Note</label>
+            <input type="text" id="productNoteInput" value="Standard & herbal toilet soap bars (100g retail/hotel pack)" onchange="state.productNote = this.value; renderAll();" />
+          </div>
+        </div>
+
+        <div style="font-weight:700; margin-bottom:8px; font-size:13.5px;">Adjacent Heading 3401 Codes Verified in Uploaded PDF (Scope Boundary)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ITC-HS Code</th><th>Category</th><th>Official Description</th><th>Inclusion Status</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-selected">
+                <td><strong>340111</strong></td>
+                <td>Cosmetics and Toiletries</td>
+                <td>Soap and organic surface-active products/preparations in bars, cakes, moulded pieces/shapes... For toilet use (incl. medicated products)</td>
+                <td><span class="pill pill-teal">Target Scope</span></td>
+              </tr>
+              <tr>
+                <td>340119</td>
+                <td>Cosmetics and Toiletries</td>
+                <td>Soap and organic surface-active products/preparations in bars, cakes, moulded pieces/shapes... Other (non-toilet / laundry bars)</td>
+                <td><span class="pill pill-slate">Excluded</span></td>
+              </tr>
+              <tr>
+                <td>340120</td>
+                <td>Cosmetics and Toiletries</td>
+                <td>Soap in other forms (flakes, granules, powders, pastes)</td>
+                <td><span class="pill pill-slate">Excluded</span></td>
+              </tr>
+              <tr>
+                <td>340130</td>
+                <td>Cosmetics and Toiletries</td>
+                <td>Organic surface-active products and preparations for washing the skin, in the form of liquid or cream and put up for retail sale</td>
+                <td><span class="pill pill-slate">Excluded</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: INDIA COMPETITIVE BASELINE -->
+    <section id="step-2" class="step-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 2: India's Global Competitive Baseline (HS 340111, 2016–2025)</div>
+            <div class="card-subtitle">Sources: <code>exporting-economies_340111.xlsx</code>, <code>indias-exports-to-world-by-importer_340111.xlsx</code>, <code>indias-imports-from-world-by-exporter_340111.xlsx</code></div>
+          </div>
+          <span class="pill pill-navy">Rank #13 Exporter (2025)</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight">
+            <div class="kpi-label">India Exports (2025)</div>
+            <div class="kpi-val">$98,132k</div>
+            <div class="kpi-sub">+37.33% vs 2021 ($71,456k) &bull; +8.25% CAGR</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Global Market Share (2025)</div>
+            <div class="kpi-val">2.52%</div>
+            <div class="kpi-sub">Up from 1.83% in 2021 (World: $3,889,554k)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">India Trade Surplus (2025)</div>
+            <div class="kpi-val">+$86,164k</div>
+            <div class="kpi-sub">India Imports: $11,968k (Net Exporter)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Revealed Comp. Adv. (RCA)</div>
+            <div class="kpi-val" style="font-size:15px; color:var(--amber-600);">Not Calculable</div>
+            <div class="kpi-sub">All-product total exports absent from dataset</div>
+          </div>
+        </div>
+
+        <div class="alert alert-teal">
+          <strong>Competitive Trajectory Insight:</strong> While global HS 340111 exports plateaued between 2021 ($3,907,158k) and 2025 ($3,889,554k, -0.45% total change), India expanded exports by <strong>+37.33%</strong> over the same period ($71,456k to $98,132k), lifting India's world export share from 1.83% to 2.52% and placing India at <strong>#13 globally</strong> (just $45k behind #12 France and $117k behind #11 Guatemala). Note: The <code>Importing Countries Supplier Breakdown.xlsx</code> partner table lists India's partner share as 2.46% due to mirror-data aggregation differences.
+        </div>
+
+        <div class="card" style="background:var(--slate-50);">
+          <div style="font-weight:700; margin-bottom:6px;">India HS 340111 Export &amp; Import Trajectory (2016–2025, USD Thousand)</div>
+          <div class="chart-box" id="indiaTsChart"></div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div style="font-weight:700; margin-bottom:8px;">Annual Trade Series (2016–2025, USD Thousand)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Year</th><th class="num">World Exports</th><th class="num">India Exports</th><th class="num">India Imports</th><th class="num">Trade Balance</th><th class="num">India Share</th></tr>
+                </thead>
+                <tbody id="tsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:8px;">Top 15 Global Exporters of HS 340111 (2025)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Rank</th><th>Exporter</th><th class="num">2025 (kUSD)</th><th class="num">Share</th><th class="num">2021–25 Gr.</th></tr>
+                </thead>
+                <tbody id="topExportersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: MARKET SHORTLIST & SCREENING -->
+    <section id="step-3" class="step-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 3: Target Market Shortlist &amp; Empirical Screening (Top 10 Markets)</div>
+            <div class="card-subtitle">Combined view of top global importing economies (<code>importing-economies_340111.xlsx</code>) and the 7 detailed supplier-breakdown markets (<code>Importing Countries Supplier Breakdown.xlsx</code>)</div>
+          </div>
+          <div class="field" style="min-width:210px;">
+            <select id="shortlistSort" onchange="renderStep3()">
+              <option value="import_value_2025_kUSD">Sort by: 2025 Import Value (Desc)</option>
+              <option value="growth_2021_2025_pct">Sort by: 2021–25 Growth % (Desc)</option>
+              <option value="avg_unit_value_usd_kg">Sort by: Avg Unit Value USD/kg (Desc)</option>
+              <option value="india_share_pct">Sort by: India Import Share % (Desc)</option>
+              <option value="hhi">Sort by: Lowest HHI / Competition (Asc)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="alert alert-amber">
+          <strong>Direct vs. Mirror Data Reconciliation &amp; Coverage Notice:</strong>
+          (1) Germany, Canada, and France rank #2, #3, and #5 in global HS 340111 imports, so they are included in the 10-market screening list, but they do <em>not</em> have country tabs in <code>Importing Countries Supplier Breakdown.xlsx</code> (hence 2025 Tons, Unit Value USD/kg, and HHI are unavailable for those three).
+          (2) For UAE and Nepal, <code>importing-economies_340111.xlsx</code> shows blank 2025 totals, so 2025 values ($113,529k and $4,394k) are drawn directly from their respective 2025 tabs in <code>Importing Countries Supplier Breakdown.xlsx</code>.
+          (3) Partner mirror imports from India vs. India's direct reported exports show CIF/FOB and reporting variances (e.g., Saudi Arabia reports $10,843k imports from India vs. India's direct export record of $6,997k; Singapore reports $6,621k vs. $4,023k).
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th class="num">2025 Imports (kUSD)</th>
+                <th class="num">2025 Vol (Tons)</th>
+                <th class="num">2021–25 Gr.</th>
+                <th class="num">TM 5Y Gr.</th>
+                <th class="num">Avg Unit Val ($/kg)</th>
+                <th class="num">India Exp '25 (kUSD)</th>
+                <th class="num">India Share</th>
+                <th class="num">HHI</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="shortlistTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: MULTI-CRITERIA SCORECARD -->
+    <section id="step-4" class="step-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 4: Dynamic Multi-Criteria Market Attractiveness Scorecard</div>
+            <div class="card-subtitle">Adjust criterion weights below. Missing criteria (such as unpopulated MacMap Tariffs/NTMs or missing HHI/UV for non-breakdown markets) are automatically excluded per country with proportional weight renormalization.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="resetWeights()">Reset Default Weights</button>
+        </div>
+
+        <div class="two-col" style="margin-bottom:18px;">
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:8px;">Criterion Weighting Controls (Normalized Automatically)</div>
+            <div id="weightSliders"></div>
+            <div style="margin-top:10px; font-size:12px; color:var(--slate-500);">
+              Raw Weight Sum: <strong id="rawWeightSum">100</strong>% &bull; Effective active weights renormalize to 100% per country based on available fields.
+            </div>
+          </div>
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:8px;">Scoring Methodology &amp; Data Completeness Rules</div>
+            <ul style="padding-left:18px; color:var(--slate-700); font-size:12.5px; display:grid; gap:7px;">
+              <li><strong>Market Size (2025 Import Value):</strong> Min-max normalized across the 10-market pool ($4.39M to $601.44M).</li>
+              <li><strong>Demand Growth (2021–2025 %):</strong> Min-max normalized 4-year import expansion (-20.0% to +68.6%).</li>
+              <li><strong>Price Realization (Avg Unit Value $/kg):</strong> Higher unit value indicates stronger margin headroom ($2.06/kg to $5.29/kg).</li>
+              <li><strong>India Presence / Familiarity (India Share %):</strong> Captures existing distribution traction and buyer acceptance (0.06% to 96.02%).</li>
+              <li><strong>Competitive Openness (Inverse HHI):</strong> Lower supplier concentration (HHI 1,139 in UAE vs. 9,223 in Nepal) scores higher.</li>
+              <li><strong>Tariff Access &amp; NTM Ease:</strong> Excluded by default while MacMap DOCX images remain unentered; immediately activates once entered in Step 6.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Market</th>
+                <th class="num">Weighted Score (/100)</th>
+                <th>Data Completeness</th>
+                <th class="num">Size</th>
+                <th class="num">Growth</th>
+                <th class="num">Unit Val</th>
+                <th class="num">Ind Share</th>
+                <th class="num">Openness</th>
+                <th class="num">Tariff</th>
+                <th class="num">NTM</th>
+                <th>Target Selection</th>
+              </tr>
+            </thead>
+            <tbody id="scorecardTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: SUPPLY & COMPETITOR ANALYSIS -->
+    <section id="step-5" class="step-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 5: Country Supply Structure, Unit Value &amp; Competitor Benchmarking</div>
+            <div class="card-subtitle">Source: <code>Importing Countries Supplier Breakdown.xlsx</code> (7 Markets with 2025 Partner Volume, Value &amp; Unit Value)</div>
+          </div>
+          <div class="field" style="min-width:240px;">
+            <select id="supplyMarketSelect" onchange="state.supplyInspectId = this.value; renderStep5();"></select>
+          </div>
+        </div>
+
+        <div id="supplyMetricsRow" class="kpi-grid"></div>
+        <div id="supplyReconcileBanner"></div>
+
+        <div class="two-col">
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:8px;">Top Exporting Suppliers — Market Share (%)</div>
+            <div class="chart-box" id="supplierBarChart"></div>
+          </div>
+          <div>
+            <div style="font-weight:700; margin-bottom:8px;">Top 10 Suppliers &amp; Unit Value Benchmark (2025)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Exporter</th><th class="num">Value (kUSD)</th><th class="num">Qty (Tons)</th><th class="num">Unit Val ($/kg)</th><th class="num">Share</th><th class="num">5Y Gr.</th></tr>
+                </thead>
+                <tbody id="supplierDetailBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: TARIFFS, NTMS & FINANCIAL FEASIBILITY -->
+    <section id="step-6" class="step-panel hidden">
+      <!-- Part A: MacMap Tariffs & NTMs Workspace -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 6A: Applied Tariffs &amp; Non-Tariff Measures (MacMap DOCX Workspace)</div>
+            <div class="card-subtitle">Sources: <code>Applied MFN &amp; Preferential Tariffs data_2026.docx</code> &amp; <code>Non-Tarriff &amp; Regulatory requirements by country.docx</code></div>
+          </div>
+          <span class="pill pill-amber">Embedded PNGs &bull; Editable Live</span>
+        </div>
+
+        <div class="alert alert-amber">
+          <strong>Strict Empirical Integrity Notice:</strong> Both uploaded Word documents store MacMap tables solely as embedded PNG screenshots (no machine-readable text/tables). Per strict data integrity rules, unverified tariff and NTM values are flagged as <strong>Data unavailable</strong> by default and excluded from Step 4's weighted score until you enter the values from your screenshots below. Entering any value immediately updates the scorecard and financial landed-cost calculations.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th>MFN Tariff (%)</th>
+                <th>Pref. Tariff for India (%)</th>
+                <th>Tariff Year / Regime</th>
+                <th>NTM Count (Measures)</th>
+                <th>Key Regulatory / NTM Requirements Note</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="macmapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part B: Export Unit Economics & Financial Feasibility Model -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 6B: Export Financial Feasibility &amp; Stress Simulation</div>
+            <div class="card-subtitle">Live P&amp;L, Break-Even &amp; Adverse Scenario Model for Active Target Market: <strong id="finTargetLabel" style="color:var(--navy-700);"></strong></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="finTargetSelect" style="padding:6px 10px; border:1px solid var(--slate-300); border-radius:6px; font-size:12.5px;" onchange="selectTargetMarket(this.value)"></select>
+            <button class="btn btn-secondary btn-sm" onclick="benchmarkPriceToMarket()">Align Price to Market Avg UV</button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:18px;">
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:10px; color:var(--navy-900);">1. Operational &amp; Unit Cost Assumptions</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Weekly Export Volume (Bars / Week)</label>
+                <input type="number" id="inWeeklyUnits" min="100" step="500" onchange="updateFin('weeklyUnits', this.value)" />
+              </div>
+              <div class="field">
+                <label>Export Weeks per Year</label>
+                <input type="number" id="inWeeksPerYear" min="1" max="52" step="1" onchange="updateFin('weeksPerYear', this.value)" />
+              </div>
+              <div class="field">
+                <label>Net Soap Bar Weight (Grams)</label>
+                <input type="number" id="inBarWeightGrams" min="10" max="1000" step="5" onchange="updateFin('barWeightGrams', this.value)" />
+              </div>
+              <div class="field">
+                <label>FOB / CIF Selling Price (USD / Bar)</label>
+                <input type="number" id="inPricePerBar" min="0.01" step="0.01" onchange="updateFin('pricePerBar', this.value)" />
+              </div>
+              <div class="field">
+                <label>Manufacturing &amp; Formulation COGS (USD / Bar)</label>
+                <input type="number" id="inCogsPerBar" min="0" step="0.01" onchange="updateFin('cogsPerBar', this.value)" />
+              </div>
+              <div class="field">
+                <label>Export Packaging &amp; Labeling (USD / Bar)</label>
+                <input type="number" id="inPkgPerBar" min="0" step="0.01" onchange="updateFin('pkgPerBar', this.value)" />
+              </div>
+              <div class="field">
+                <label>Freight, Insurance &amp; Clearance (USD / Bar)</label>
+                <input type="number" id="inLogisticsPerBar" min="0" step="0.01" onchange="updateFin('logisticsPerBar', this.value)" />
+              </div>
+              <div class="field">
+                <label>Annual Fixed Export Overhead &amp; Testing (USD)</label>
+                <input type="number" id="inFixedOverhead" min="0" step="500" onchange="updateFin('fixedOverhead', this.value)" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:10px; color:var(--rose-600);">2. Adverse Downside Stress Parameters</div>
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="field">
+                <label>Selling Price Compression (%)</label>
+                <input type="number" id="inStressPriceDrop" min="0" max="60" step="1" onchange="updateFin('stressPriceDropPct', this.value)" />
+              </div>
+              <div class="field">
+                <label>Order Volume Shortfall (%)</label>
+                <input type="number" id="inStressVolDrop" min="0" max="60" step="1" onchange="updateFin('stressVolDropPct', this.value)" />
+              </div>
+              <div class="field">
+                <label>Variable Cost / Freight Surge (%)</label>
+                <input type="number" id="inStressCostSurge" min="0" max="60" step="1" onchange="updateFin('stressCostSurgePct', this.value)" />
+              </div>
+              <div class="field">
+                <label>Working Capital Cycle (Days)</label>
+                <input type="number" id="inWcDays" min="0" max="180" step="5" onchange="updateFin('wcDays', this.value)" />
+              </div>
+            </div>
+            <div id="unitPriceBenchmarkNote" class="alert alert-teal" style="margin-bottom:0;"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="finKpiGrid"></div>
+
+        <div class="two-col">
+          <div>
+            <div style="font-weight:700; margin-bottom:8px;">Base Case vs. Adverse Scenario P&amp;L Statement (Annual USD)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Line Item</th><th class="num">Base Case</th><th class="num">Adverse Stress</th><th class="num">Variance</th></tr>
+                </thead>
+                <tbody id="pnlTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="background:var(--slate-50); margin-bottom:0;">
+            <div style="font-weight:700; margin-bottom:8px;">Base vs. Adverse Revenue, Cost &amp; Net Profit Comparison</div>
+            <div class="chart-box" id="finComparisonChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 7: EXECUTIVE PLAN SUMMARY -->
+    <section id="step-7" class="step-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Step 7: Consolidated Export Execution Plan &amp; Governance Audit</div>
+            <div class="card-subtitle">Dynamically synchronized with your active scorecard weights, target market choice, and financial assumptions</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="exportScorecardCSV()">&#8681; CSV</button>
+            <button class="btn btn-teal btn-sm" onclick="exportPlanMarkdown()">&#8681; Full Markdown Report</button>
+          </div>
+        </div>
+
+        <div id="planSummaryContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PERSISTENT EXECUTIVE SUMMARY SIDEBAR -->
+  <aside class="summary-panel">
+    <div class="aside-title">
+      <span>Live Executive Summary</span>
+      <span class="pill pill-teal" style="font-size:10.5px;">SYNCED</span>
+    </div>
+    <div class="aside-target-box">
+      <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; font-weight:700;">Selected Target Market</div>
+      <div class="aside-country" id="asideTargetName">United States of America</div>
+      <div style="font-size:12px; color:#5eead4; margin-top:3px;" id="asideTargetRank">Rank #1 &bull; Score: — / 100</div>
+    </div>
+
+    <div class="aside-metric"><span>Data Completeness</span><strong id="asideCompleteness">—</strong></div>
+    <div class="aside-metric"><span>Target 2025 Imports</span><strong id="asideMarketImports">—</strong></div>
+    <div class="aside-metric"><span>Market Avg Unit Value</span><strong id="asideMarketUV">—</strong></div>
+    <div class="aside-metric"><span>Annual Export Volume</span><strong id="asideAnnualVol">—</strong></div>
+    <div class="aside-metric"><span>Realized Export Price</span><strong id="asidePriceKg">—</strong></div>
+    <div class="aside-metric"><span>Annual Revenue (Base)</span><strong id="asideRevenue" style="color:#5eead4;">—</strong></div>
+    <div class="aside-metric"><span>Gross Margin (Base)</span><strong id="asideGrossMargin">—</strong></div>
+    <div class="aside-metric"><span>Net Profit (Base)</span><strong id="asideNetProfit" style="color:#5eead4;">—</strong></div>
+    <div class="aside-metric"><span>Break-Even Volume</span><strong id="asideBreakEven">—</strong></div>
+    <div class="aside-metric"><span>Working Capital Need</span><strong id="asideWcNeed">—</strong></div>
+
+    <div class="aside-stress">
+      <div class="aside-stress-title">Adverse Downside Stress Case</div>
+      <div class="aside-metric" style="border-bottom:none; padding:2px 0;"><span>Stressed Revenue</span><strong id="asideStressRev">—</strong></div>
+      <div class="aside-metric" style="border-bottom:none; padding:2px 0;"><span>Stressed Net Profit</span><strong id="asideStressProfit">—</strong></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const TRADE_DATA = {"ts_records": [{"year": 2016, "world_exports_kUSD": 3223529.0, "world_imports_kUSD": 2903087.0, "india_exports_kUSD": 73156.0, "india_imports_kUSD": 7517.0, "india_share_pct": 2.269, "india_balance_kUSD": 65639.0}, {"year": 2017, "world_exports_kUSD": 3382424.0, "world_imports_kUSD": 3074053.0, "india_exports_kUSD": 78715.0, "india_imports_kUSD": 8025.0, "india_share_pct": 2.327, "india_balance_kUSD": 70690.0}, {"year": 2018, "world_exports_kUSD": 3584545.0, "world_imports_kUSD": 3304446.0, "india_exports_kUSD": 78491.0, "india_imports_kUSD": 8583.0, "india_share_pct": 2.19, "india_balance_kUSD": 69908.0}, {"year": 2019, "world_exports_kUSD": 3521128.0, "world_imports_kUSD": 3296727.0, "india_exports_kUSD": 65821.0, "india_imports_kUSD": 10139.0, "india_share_pct": 1.869, "india_balance_kUSD": 55682.0}, {"year": 2020, "world_exports_kUSD": 3811589.0, "world_imports_kUSD": 3485478.0, "india_exports_kUSD": 73621.0, "india_imports_kUSD": 7600.0, "india_share_pct": 1.932, "india_balance_kUSD": 66021.0}, {"year": 2021, "world_exports_kUSD": 3907158.0, "world_imports_kUSD": 3504818.0, "india_exports_kUSD": 71456.0, "india_imports_kUSD": 7660.0, "india_share_pct": 1.829, "india_balance_kUSD": 63796.0}, {"year": 2022, "world_exports_kUSD": 3907928.0, "world_imports_kUSD": 3743706.0, "india_exports_kUSD": 79719.0, "india_imports_kUSD": 7801.0, "india_share_pct": 2.04, "india_balance_kUSD": 71918.0}, {"year": 2023, "world_exports_kUSD": 4030538.0, "world_imports_kUSD": 3920007.0, "india_exports_kUSD": 93972.0, "india_imports_kUSD": 13765.0, "india_share_pct": 2.332, "india_balance_kUSD": 80207.0}, {"year": 2024, "world_exports_kUSD": 3929361.0, "world_imports_kUSD": 3907758.0, "india_exports_kUSD": 94302.0, "india_imports_kUSD": 7991.0, "india_share_pct": 2.4, "india_balance_kUSD": 86311.0}, {"year": 2025, "world_exports_kUSD": 3889554.0, "world_imports_kUSD": 3846515.0, "india_exports_kUSD": 98132.0, "india_imports_kUSD": 11968.0, "india_share_pct": 2.523, "india_balance_kUSD": 86164.0}], "top_exporters": [{"rank": 1, "country": "Germany", "val_2021_kUSD": 539198.0, "val_2025_kUSD": 480624.0, "share_2025_pct": 12.36, "growth_2021_2025_pct": -10.86}, {"rank": 2, "country": "United States of America", "val_2021_kUSD": 278300.0, "val_2025_kUSD": 356601.0, "share_2025_pct": 9.17, "growth_2021_2025_pct": 28.14}, {"rank": 3, "country": "Indonesia", "val_2021_kUSD": 200453.0, "val_2025_kUSD": 334662.0, "share_2025_pct": 8.6, "growth_2021_2025_pct": 66.95}, {"rank": 4, "country": "T\u00fcrkiye", "val_2021_kUSD": 229222.0, "val_2025_kUSD": 303738.0, "share_2025_pct": 7.81, "growth_2021_2025_pct": 32.51}, {"rank": 5, "country": "Poland", "val_2021_kUSD": 238209.0, "val_2025_kUSD": 259728.0, "share_2025_pct": 6.68, "growth_2021_2025_pct": 9.03}, {"rank": 6, "country": "Malaysia", "val_2021_kUSD": 163414.0, "val_2025_kUSD": 153235.0, "share_2025_pct": 3.94, "growth_2021_2025_pct": -6.23}, {"rank": 7, "country": "Mexico", "val_2021_kUSD": 118145.0, "val_2025_kUSD": 137449.0, "share_2025_pct": 3.53, "growth_2021_2025_pct": 16.34}, {"rank": 8, "country": "Netherlands", "val_2021_kUSD": 109722.0, "val_2025_kUSD": 124921.0, "share_2025_pct": 3.21, "growth_2021_2025_pct": 13.85}, {"rank": 9, "country": "Spain", "val_2021_kUSD": 103835.0, "val_2025_kUSD": 103721.0, "share_2025_pct": 2.67, "growth_2021_2025_pct": -0.11}, {"rank": 10, "country": "Thailand", "val_2021_kUSD": 96293.0, "val_2025_kUSD": 101844.0, "share_2025_pct": 2.62, "growth_2021_2025_pct": 5.76}, {"rank": 11, "country": "Guatemala", "val_2021_kUSD": 62813.0, "val_2025_kUSD": 98249.0, "share_2025_pct": 2.53, "growth_2021_2025_pct": 56.42}, {"rank": 12, "country": "France", "val_2021_kUSD": 76384.0, "val_2025_kUSD": 98177.0, "share_2025_pct": 2.52, "growth_2021_2025_pct": 28.53}, {"rank": 13, "country": "India", "val_2021_kUSD": 71456.0, "val_2025_kUSD": 98132.0, "share_2025_pct": 2.52, "growth_2021_2025_pct": 37.33}, {"rank": 14, "country": "Italy", "val_2021_kUSD": 96186.0, "val_2025_kUSD": 92435.0, "share_2025_pct": 2.38, "growth_2021_2025_pct": -3.9}, {"rank": 15, "country": "Brazil", "val_2021_kUSD": 79098.0, "val_2025_kUSD": 92049.0, "share_2025_pct": 2.37, "growth_2021_2025_pct": 16.37}], "markets": [{"id": "united_states_of_america", "name": "United States of America", "has_supplier_breakdown": true, "import_value_2025_kUSD": 601438.0, "import_value_2021_kUSD": 356787.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": 230282.0, "import_quantity_2025_kg": 230282000.0, "growth_2021_2025_pct": 68.57, "tm_5y_growth_pct": 13.0, "avg_unit_value_usd_kg": 2.612, "india_direct_exports_2025_kUSD": 8365.0, "india_direct_exports_2021_kUSD": 5841.0, "india_mirror_imports_2025_kUSD": 8981.0, "india_unit_value_usd_kg": 2.523, "india_share_pct": 1.49, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": "Direct Indian export file reports $8,365k vs. Importer mirror file reports $8,981k (CIF/FOB & partner reporting variance).", "num_suppliers": 73, "hhi": 1252.4, "top3_share_pct": 53.6, "top_suppliers": [{"exporter": "Mexico", "value_kUSD": 139719.0, "quantity_tons": 47455.0, "unit_value_usd_kg": 2.944, "share_pct": 23.23, "growth_5y_pct": 5.0}, {"exporter": "Colombia", "value_kUSD": 120252.0, "quantity_tons": 38832.0, "unit_value_usd_kg": 3.097, "share_pct": 19.99, "growth_5y_pct": 53.0}, {"exporter": "China", "value_kUSD": 62414.0, "quantity_tons": 31989.0, "unit_value_usd_kg": 1.951, "share_pct": 10.38, "growth_5y_pct": 8.0}, {"exporter": "Indonesia", "value_kUSD": 46056.0, "quantity_tons": 13375.0, "unit_value_usd_kg": 3.443, "share_pct": 7.66, "growth_5y_pct": 119.0}, {"exporter": "T\u00fcrkiye", "value_kUSD": 40176.0, "quantity_tons": 29034.0, "unit_value_usd_kg": 1.384, "share_pct": 6.68, "growth_5y_pct": 43.0}, {"exporter": "Korea, Republic of", "value_kUSD": 39466.0, "quantity_tons": 29689.0, "unit_value_usd_kg": 1.329, "share_pct": 6.56, "growth_5y_pct": 8.0}, {"exporter": "Germany", "value_kUSD": 29518.0, "quantity_tons": 8609.0, "unit_value_usd_kg": 3.429, "share_pct": 4.91, "growth_5y_pct": 14.0}, {"exporter": "Canada", "value_kUSD": 24158.0, "quantity_tons": 5526.0, "unit_value_usd_kg": 4.372, "share_pct": 4.02, "growth_5y_pct": -9.0}, {"exporter": "Italy", "value_kUSD": 13291.0, "quantity_tons": 2109.0, "unit_value_usd_kg": 6.302, "share_pct": 2.21, "growth_5y_pct": 10.0}, {"exporter": "France", "value_kUSD": 11140.0, "quantity_tons": 1187.0, "unit_value_usd_kg": 9.385, "share_pct": 1.85, "growth_5y_pct": -9.0}]}, {"id": "germany", "name": "Germany", "has_supplier_breakdown": false, "import_value_2025_kUSD": 295474.0, "import_value_2021_kUSD": 289864.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": null, "import_quantity_2025_kg": null, "growth_2021_2025_pct": 1.94, "tm_5y_growth_pct": null, "avg_unit_value_usd_kg": null, "india_direct_exports_2025_kUSD": 185.0, "india_direct_exports_2021_kUSD": 113.0, "india_mirror_imports_2025_kUSD": null, "india_unit_value_usd_kg": null, "india_share_pct": 0.06, "share_basis": "Direct Indian exports / Importer total imports (2025)", "reconciliation_note": null, "num_suppliers": null, "hhi": null, "top3_share_pct": null, "top_suppliers": []}, {"id": "canada", "name": "Canada", "has_supplier_breakdown": false, "import_value_2025_kUSD": 248423.0, "import_value_2021_kUSD": 157846.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": null, "import_quantity_2025_kg": null, "growth_2021_2025_pct": 57.38, "tm_5y_growth_pct": null, "avg_unit_value_usd_kg": null, "india_direct_exports_2025_kUSD": 1686.0, "india_direct_exports_2021_kUSD": 882.0, "india_mirror_imports_2025_kUSD": null, "india_unit_value_usd_kg": null, "india_share_pct": 0.68, "share_basis": "Direct Indian exports / Importer total imports (2025)", "reconciliation_note": null, "num_suppliers": null, "hhi": null, "top3_share_pct": null, "top_suppliers": []}, {"id": "united_kingdom", "name": "United Kingdom", "has_supplier_breakdown": true, "import_value_2025_kUSD": 168357.0, "import_value_2021_kUSD": 142096.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": 63412.0, "import_quantity_2025_kg": 63412000.0, "growth_2021_2025_pct": 18.48, "tm_5y_growth_pct": 2.0, "avg_unit_value_usd_kg": 2.655, "india_direct_exports_2025_kUSD": 3436.0, "india_direct_exports_2021_kUSD": 2516.0, "india_mirror_imports_2025_kUSD": 1544.0, "india_unit_value_usd_kg": 5.361, "india_share_pct": 0.92, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": "Direct Indian export file reports $3,436k vs. Importer mirror file reports $1,544k (CIF/FOB & partner reporting variance).", "num_suppliers": 49, "hhi": 1584.8, "top3_share_pct": 64.85, "top_suppliers": [{"exporter": "China", "value_kUSD": 41869.0, "quantity_tons": 15770.0, "unit_value_usd_kg": 2.655, "share_pct": 24.87, "growth_5y_pct": 8.0}, {"exporter": "Germany", "value_kUSD": 34782.0, "quantity_tons": 11668.0, "unit_value_usd_kg": 2.981, "share_pct": 20.66, "growth_5y_pct": -5.0}, {"exporter": "Spain", "value_kUSD": 32531.0, "quantity_tons": 17901.0, "unit_value_usd_kg": 1.817, "share_pct": 19.32, "growth_5y_pct": 27.0}, {"exporter": "T\u00fcrkiye", "value_kUSD": 17059.0, "quantity_tons": 8666.0, "unit_value_usd_kg": 1.968, "share_pct": 10.13, "growth_5y_pct": -10.0}, {"exporter": "Poland", "value_kUSD": 8343.0, "quantity_tons": 2701.0, "unit_value_usd_kg": 3.089, "share_pct": 4.96, "growth_5y_pct": 8.0}, {"exporter": "Italy", "value_kUSD": 6582.0, "quantity_tons": 558.0, "unit_value_usd_kg": 11.796, "share_pct": 3.91, "growth_5y_pct": 21.0}, {"exporter": "Indonesia", "value_kUSD": 5013.0, "quantity_tons": 2064.0, "unit_value_usd_kg": 2.429, "share_pct": 2.98, "growth_5y_pct": 86.0}, {"exporter": "France", "value_kUSD": 3429.0, "quantity_tons": 292.0, "unit_value_usd_kg": 11.743, "share_pct": 2.04, "growth_5y_pct": 10.0}, {"exporter": "Israel", "value_kUSD": 3228.0, "quantity_tons": 1260.0, "unit_value_usd_kg": 2.562, "share_pct": 1.92, "growth_5y_pct": 70.0}, {"exporter": "United States of America", "value_kUSD": 2249.0, "quantity_tons": 188.0, "unit_value_usd_kg": 11.963, "share_pct": 1.34, "growth_5y_pct": 2.0}]}, {"id": "france", "name": "France", "has_supplier_breakdown": false, "import_value_2025_kUSD": 118246.0, "import_value_2021_kUSD": 117405.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": null, "import_quantity_2025_kg": null, "growth_2021_2025_pct": 0.72, "tm_5y_growth_pct": null, "avg_unit_value_usd_kg": null, "india_direct_exports_2025_kUSD": 392.0, "india_direct_exports_2021_kUSD": 210.0, "india_mirror_imports_2025_kUSD": null, "india_unit_value_usd_kg": null, "india_share_pct": 0.33, "share_basis": "Direct Indian exports / Importer total imports (2025)", "reconciliation_note": null, "num_suppliers": null, "hhi": null, "top3_share_pct": null, "top_suppliers": []}, {"id": "united_arab_emirates", "name": "United Arab Emirates", "has_supplier_breakdown": true, "import_value_2025_kUSD": 113529.0, "import_value_2021_kUSD": 101674.0, "import_value_source": "Importing Countries Supplier Breakdown.xlsx [UNITED ARAB EMIRATES DATA] (2025)", "import_quantity_2025_tons": 41954.0, "import_quantity_2025_kg": 41954000.0, "growth_2021_2025_pct": 11.66, "tm_5y_growth_pct": 2.0, "avg_unit_value_usd_kg": 2.706, "india_direct_exports_2025_kUSD": 26322.0, "india_direct_exports_2021_kUSD": 17217.0, "india_mirror_imports_2025_kUSD": 26322.0, "india_unit_value_usd_kg": 2.845, "india_share_pct": 23.19, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": null, "num_suppliers": 51, "hhi": 1138.9, "top3_share_pct": 52.36, "top_suppliers": [{"exporter": "India", "value_kUSD": 26322.0, "quantity_tons": 9253.0, "unit_value_usd_kg": 2.845, "share_pct": 23.19, "growth_5y_pct": 11.0}, {"exporter": "Indonesia", "value_kUSD": 20202.0, "quantity_tons": 10751.0, "unit_value_usd_kg": 1.879, "share_pct": 17.79, "growth_5y_pct": 13.0}, {"exporter": "Saudi Arabia", "value_kUSD": 12916.0, "quantity_tons": 6122.0, "unit_value_usd_kg": 2.11, "share_pct": 11.38, "growth_5y_pct": -6.0}, {"exporter": "Singapore", "value_kUSD": 7932.0, "quantity_tons": 2013.0, "unit_value_usd_kg": 3.94, "share_pct": 6.99, "growth_5y_pct": 7.0}, {"exporter": "T\u00fcrkiye", "value_kUSD": 5061.0, "quantity_tons": 2701.0, "unit_value_usd_kg": 1.874, "share_pct": 4.46, "growth_5y_pct": 9.0}, {"exporter": "United States of America", "value_kUSD": 5005.0, "quantity_tons": 778.0, "unit_value_usd_kg": 6.433, "share_pct": 4.41, "growth_5y_pct": 10.0}, {"exporter": "Netherlands", "value_kUSD": 4858.0, "quantity_tons": 1008.0, "unit_value_usd_kg": 4.819, "share_pct": 4.28, "growth_5y_pct": -11.0}, {"exporter": "Panama", "value_kUSD": 3260.0, "quantity_tons": 697.0, "unit_value_usd_kg": 4.677, "share_pct": 2.87, "growth_5y_pct": null}, {"exporter": "Germany", "value_kUSD": 3118.0, "quantity_tons": 584.0, "unit_value_usd_kg": 5.339, "share_pct": 2.75, "growth_5y_pct": -36.0}, {"exporter": "Thailand", "value_kUSD": 3015.0, "quantity_tons": 719.0, "unit_value_usd_kg": 4.193, "share_pct": 2.66, "growth_5y_pct": 4.0}]}, {"id": "saudi_arabia", "name": "Saudi Arabia", "has_supplier_breakdown": true, "import_value_2025_kUSD": 66098.0, "import_value_2021_kUSD": 82638.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": 32141.0, "import_quantity_2025_kg": 32141000.0, "growth_2021_2025_pct": -20.02, "tm_5y_growth_pct": -4.0, "avg_unit_value_usd_kg": 2.057, "india_direct_exports_2025_kUSD": 6997.0, "india_direct_exports_2021_kUSD": 3788.0, "india_mirror_imports_2025_kUSD": 10843.0, "india_unit_value_usd_kg": 2.395, "india_share_pct": 16.4, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": "Direct Indian export file reports $6,997k vs. Importer mirror file reports $10,843k (CIF/FOB & partner reporting variance).", "num_suppliers": 50, "hhi": 1434.2, "top3_share_pct": 56.93, "top_suppliers": [{"exporter": "United Arab Emirates", "value_kUSD": 19690.0, "quantity_tons": 7572.0, "unit_value_usd_kg": 2.6, "share_pct": 29.79, "growth_5y_pct": -16.0}, {"exporter": "India", "value_kUSD": 10843.0, "quantity_tons": 4528.0, "unit_value_usd_kg": 2.395, "share_pct": 16.4, "growth_5y_pct": 16.0}, {"exporter": "China", "value_kUSD": 7097.0, "quantity_tons": 6556.0, "unit_value_usd_kg": 1.083, "share_pct": 10.74, "growth_5y_pct": 18.0}, {"exporter": "Egypt", "value_kUSD": 6225.0, "quantity_tons": 3135.0, "unit_value_usd_kg": 1.986, "share_pct": 9.42, "growth_5y_pct": 49.0}, {"exporter": "Indonesia", "value_kUSD": 2745.0, "quantity_tons": 2349.0, "unit_value_usd_kg": 1.169, "share_pct": 4.15, "growth_5y_pct": -9.0}, {"exporter": "Philippines", "value_kUSD": 2164.0, "quantity_tons": 1084.0, "unit_value_usd_kg": 1.996, "share_pct": 3.27, "growth_5y_pct": 1.0}, {"exporter": "Jordan", "value_kUSD": 2066.0, "quantity_tons": 1138.0, "unit_value_usd_kg": 1.815, "share_pct": 3.13, "growth_5y_pct": 20.0}, {"exporter": "T\u00fcrkiye", "value_kUSD": 1791.0, "quantity_tons": 1352.0, "unit_value_usd_kg": 1.325, "share_pct": 2.71, "growth_5y_pct": 202.0}, {"exporter": "Germany", "value_kUSD": 1692.0, "quantity_tons": 492.0, "unit_value_usd_kg": 3.439, "share_pct": 2.56, "growth_5y_pct": -25.0}, {"exporter": "United States of America", "value_kUSD": 1303.0, "quantity_tons": 172.0, "unit_value_usd_kg": 7.576, "share_pct": 1.97, "growth_5y_pct": 8.0}]}, {"id": "singapore", "name": "Singapore", "has_supplier_breakdown": true, "import_value_2025_kUSD": 46024.0, "import_value_2021_kUSD": 44517.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": 19857.0, "import_quantity_2025_kg": 19857000.0, "growth_2021_2025_pct": 3.39, "tm_5y_growth_pct": 4.0, "avg_unit_value_usd_kg": 2.318, "india_direct_exports_2025_kUSD": 4023.0, "india_direct_exports_2021_kUSD": 2826.0, "india_mirror_imports_2025_kUSD": 6621.0, "india_unit_value_usd_kg": 3.838, "india_share_pct": 14.39, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": "Direct Indian export file reports $4,023k vs. Importer mirror file reports $6,621k (CIF/FOB & partner reporting variance).", "num_suppliers": 42, "hhi": 1982.4, "top3_share_pct": 68.97, "top_suppliers": [{"exporter": "Indonesia", "value_kUSD": 16611.0, "quantity_tons": 5716.0, "unit_value_usd_kg": 2.906, "share_pct": 36.09, "growth_5y_pct": 22.0}, {"exporter": "Malaysia", "value_kUSD": 8513.0, "quantity_tons": 9132.0, "unit_value_usd_kg": 0.932, "share_pct": 18.5, "growth_5y_pct": 24.0}, {"exporter": "India", "value_kUSD": 6621.0, "quantity_tons": 1725.0, "unit_value_usd_kg": 3.838, "share_pct": 14.39, "growth_5y_pct": 15.0}, {"exporter": "China", "value_kUSD": 3709.0, "quantity_tons": 1402.0, "unit_value_usd_kg": 2.646, "share_pct": 8.06, "growth_5y_pct": 14.0}, {"exporter": "United States of America", "value_kUSD": 2320.0, "quantity_tons": 266.0, "unit_value_usd_kg": 8.722, "share_pct": 5.04, "growth_5y_pct": -23.0}, {"exporter": "France", "value_kUSD": 2229.0, "quantity_tons": 178.0, "unit_value_usd_kg": 12.522, "share_pct": 4.84, "growth_5y_pct": 29.0}, {"exporter": "Thailand", "value_kUSD": 1101.0, "quantity_tons": 339.0, "unit_value_usd_kg": 3.248, "share_pct": 2.39, "growth_5y_pct": -12.0}, {"exporter": "Philippines", "value_kUSD": 874.0, "quantity_tons": 285.0, "unit_value_usd_kg": 3.067, "share_pct": 1.9, "growth_5y_pct": 12.0}, {"exporter": "Korea, Republic of", "value_kUSD": 811.0, "quantity_tons": 213.0, "unit_value_usd_kg": 3.808, "share_pct": 1.76, "growth_5y_pct": -1.0}, {"exporter": "Japan", "value_kUSD": 581.0, "quantity_tons": 53.0, "unit_value_usd_kg": 10.962, "share_pct": 1.26, "growth_5y_pct": -13.0}]}, {"id": "indonesia", "name": "Indonesia", "has_supplier_breakdown": true, "import_value_2025_kUSD": 29257.0, "import_value_2021_kUSD": 28267.0, "import_value_source": "importing-economies_340111.xlsx (2025)", "import_quantity_2025_tons": 5530.0, "import_quantity_2025_kg": 5530000.0, "growth_2021_2025_pct": 3.5, "tm_5y_growth_pct": 2.0, "avg_unit_value_usd_kg": 5.291, "india_direct_exports_2025_kUSD": 4006.0, "india_direct_exports_2021_kUSD": 604.0, "india_mirror_imports_2025_kUSD": 3593.0, "india_unit_value_usd_kg": 4.277, "india_share_pct": 12.28, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": "Direct Indian export file reports $4,006k vs. Importer mirror file reports $3,593k (CIF/FOB & partner reporting variance).", "num_suppliers": 26, "hhi": 2100.0, "top3_share_pct": 72.1, "top_suppliers": [{"exporter": "Philippines", "value_kUSD": 9517.0, "quantity_tons": 1381.0, "unit_value_usd_kg": 6.891, "share_pct": 32.53, "growth_5y_pct": 17.0}, {"exporter": "Canada", "value_kUSD": 7985.0, "quantity_tons": 1323.0, "unit_value_usd_kg": 6.036, "share_pct": 27.29, "growth_5y_pct": 9.0}, {"exporter": "India", "value_kUSD": 3593.0, "quantity_tons": 840.0, "unit_value_usd_kg": 4.277, "share_pct": 12.28, "growth_5y_pct": 47.0}, {"exporter": "United States of America", "value_kUSD": 2351.0, "quantity_tons": 229.0, "unit_value_usd_kg": 10.266, "share_pct": 8.04, "growth_5y_pct": 23.0}, {"exporter": "Malaysia", "value_kUSD": 1689.0, "quantity_tons": 915.0, "unit_value_usd_kg": 1.846, "share_pct": 5.77, "growth_5y_pct": -14.0}, {"exporter": "China", "value_kUSD": 1651.0, "quantity_tons": 374.0, "unit_value_usd_kg": 4.414, "share_pct": 5.64, "growth_5y_pct": 19.0}, {"exporter": "Germany", "value_kUSD": 1048.0, "quantity_tons": 260.0, "unit_value_usd_kg": 4.031, "share_pct": 3.58, "growth_5y_pct": 6.0}, {"exporter": "Korea, Republic of", "value_kUSD": 368.0, "quantity_tons": 38.0, "unit_value_usd_kg": 9.684, "share_pct": 1.26, "growth_5y_pct": -38.0}, {"exporter": "France", "value_kUSD": 290.0, "quantity_tons": 17.0, "unit_value_usd_kg": 17.059, "share_pct": 0.99, "growth_5y_pct": -2.0}, {"exporter": "Indonesia", "value_kUSD": 175.0, "quantity_tons": 48.0, "unit_value_usd_kg": 3.646, "share_pct": 0.6, "growth_5y_pct": null}]}, {"id": "nepal", "name": "Nepal", "has_supplier_breakdown": true, "import_value_2025_kUSD": 4394.0, "import_value_2021_kUSD": 4063.0, "import_value_source": "Importing Countries Supplier Breakdown.xlsx [NEPAL DATA] (2025)", "import_quantity_2025_tons": 1364.0, "import_quantity_2025_kg": 1364000.0, "growth_2021_2025_pct": 8.15, "tm_5y_growth_pct": -8.0, "avg_unit_value_usd_kg": 3.221, "india_direct_exports_2025_kUSD": 4219.0, "india_direct_exports_2021_kUSD": 6247.0, "india_mirror_imports_2025_kUSD": 4219.0, "india_unit_value_usd_kg": 3.278, "india_share_pct": 96.02, "share_basis": "Mirror importer-reported share (Supplier Breakdown 2025)", "reconciliation_note": null, "num_suppliers": 9, "hhi": 9223.4, "top3_share_pct": 98.45, "top_suppliers": [{"exporter": "India", "value_kUSD": 4219.0, "quantity_tons": 1287.0, "unit_value_usd_kg": 3.278, "share_pct": 96.02, "growth_5y_pct": -7.0}, {"exporter": "Indonesia", "value_kUSD": 72.0, "quantity_tons": 45.0, "unit_value_usd_kg": 1.6, "share_pct": 1.64, "growth_5y_pct": -33.0}, {"exporter": "Philippines", "value_kUSD": 35.0, "quantity_tons": 18.0, "unit_value_usd_kg": 1.944, "share_pct": 0.8, "growth_5y_pct": -15.0}, {"exporter": "Malaysia", "value_kUSD": 29.0, "quantity_tons": 2.0, "unit_value_usd_kg": 14.5, "share_pct": 0.66, "growth_5y_pct": null}, {"exporter": "China", "value_kUSD": 23.0, "quantity_tons": 8.0, "unit_value_usd_kg": 2.875, "share_pct": 0.52, "growth_5y_pct": null}, {"exporter": "Thailand", "value_kUSD": 9.0, "quantity_tons": 1.0, "unit_value_usd_kg": 9.0, "share_pct": 0.2, "growth_5y_pct": -48.0}, {"exporter": "Singapore", "value_kUSD": 5.0, "quantity_tons": 2.0, "unit_value_usd_kg": 2.5, "share_pct": 0.11, "growth_5y_pct": -12.0}, {"exporter": "Denmark", "value_kUSD": 2.0, "quantity_tons": 1.0, "unit_value_usd_kg": 2.0, "share_pct": 0.05, "growth_5y_pct": null}, {"exporter": "Korea, Republic of", "value_kUSD": 1.0, "quantity_tons": 0.0, "unit_value_usd_kg": null, "share_pct": 0.02, "growth_5y_pct": 70.0}, {"exporter": "Estonia", "value_kUSD": null, "quantity_tons": null, "unit_value_usd_kg": null, "share_pct": null, "growth_5y_pct": null}]}]};
+
+const DEFAULT_WEIGHTS = {
+  size: 25,
+  growth: 20,
+  unitValue: 15,
+  indiaShare: 15,
+  openness: 10,
+  tariff: 10,
+  ntm: 5
+};
+
+const WEIGHT_LABELS = {
+  size: "Market Size (2025 $)",
+  growth: "4Y Import Growth (%)",
+  unitValue: "Avg Unit Value ($/kg)",
+  indiaShare: "India Presence (%)",
+  openness: "Competitive Openness",
+  tariff: "Tariff Access (MacMap)",
+  ntm: "NTM Ease (MacMap)"
+};
+
+const state = {
+  activeStep: 1,
+  hs8Code: "340111 (6-Digit Baseline — 8-Digit Unspecified)",
+  productNote: "Standard & herbal toilet soap bars (100g retail/hotel pack)",
+  weights: { ...DEFAULT_WEIGHTS },
+  targetMarketId: "united_states_of_america",
+  userOverrodeTarget: false,
+  supplyInspectId: "united_states_of_america",
+  macmap: {},
+  fin: {
+    weeklyUnits: 25000,
+    weeksPerYear: 52,
+    barWeightGrams: 100,
+    pricePerBar: 0.34,
+    cogsPerBar: 0.16,
+    pkgPerBar: 0.04,
+    logisticsPerBar: 0.05,
+    fixedOverhead: 38000,
+    wcDays: 45,
+    stressPriceDropPct: 10,
+    stressVolDropPct: 15,
+    stressCostSurgePct: 12
+  }
+};
+
+// Initialize MacMap entries strictly as unavailable by default
+TRADE_DATA.markets.forEach(m => {
+  state.macmap[m.id] = {
+    mfnPct: "",
+    prefPct: "",
+    regimeYear: "Data unavailable (DOCX PNG)",
+    ntmCount: "",
+    ntmNote: "Data unavailable (embedded image in DOCX)"
+  };
+});
+
+function fmtNum(n, dec = 0) {
+  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  return Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmtUSD(n, dec = 0) {
+  if (n === null || n === undefined || Number.isNaN(n)) return "—";
+  const sign = n < 0 ? "-" : "";
+  return sign + "$" + Math.abs(Number(n)).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+// Compute Multi-Criteria Scorecard with Dynamic Proportional Weight Renormalization
+function computeScorecard() {
+  const markets = TRADE_DATA.markets;
+  const vals = {
+    size: markets.map(m => m.import_value_2025_kUSD).filter(v => v !== null),
+    growth: markets.map(m => m.growth_2021_2025_pct).filter(v => v !== null),
+    unitValue: markets.map(m => m.avg_unit_value_usd_kg).filter(v => v !== null),
+    indiaShare: markets.map(m => m.india_share_pct).filter(v => v !== null),
+    hhi: markets.map(m => m.hhi).filter(v => v !== null)
+  };
+
+  const minMax = (arr) => ({ min: Math.min(...arr), max: Math.max(...arr) });
+  const mmSize = minMax(vals.size);
+  const mmGrowth = minMax(vals.growth);
+  const mmUV = minMax(vals.unitValue);
+  const mmShare = minMax(vals.indiaShare);
+  const mmHHI = minMax(vals.hhi);
+
+  const norm = (v, mm, invert = false) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return null;
+    if (mm.max === mm.min) return 50;
+    const ratio = (v - mm.min) / (mm.max - mm.min);
+    return (invert ? (1 - ratio) : ratio) * 100;
+  };
+
+  const totalDeclaredWeight = Object.values(state.weights).reduce((a, b) => a + Number(b || 0), 0) || 1;
+
+  const scored = markets.map(m => {
+    const mm = state.macmap[m.id] || {};
+    const effTariff = mm.prefPct !== "" && !Number.isNaN(Number(mm.prefPct))
+      ? Number(mm.prefPct)
+      : (mm.mfnPct !== "" && !Number.isNaN(Number(mm.mfnPct)) ? Number(mm.mfnPct) : null);
+    const ntmCnt = mm.ntmCount !== "" && !Number.isNaN(Number(mm.ntmCount)) ? Number(mm.ntmCount) : null;
+
+    // Tariff score: 0% tariff -> 100 pts, >=25% tariff -> 0 pts
+    const tariffScore = effTariff !== null ? Math.max(0, Math.min(100, (1 - effTariff / 25) * 100)) : null;
+    // NTM score: 0 measures -> 100 pts, >=15 measures -> 0 pts
+    const ntmScore = ntmCnt !== null ? Math.max(0, Math.min(100, (1 - ntmCnt / 15) * 100)) : null;
+
+    const critScores = {
+      size: norm(m.import_value_2025_kUSD, mmSize, false),
+      growth: norm(m.growth_2021_2025_pct, mmGrowth, false),
+      unitValue: norm(m.avg_unit_value_usd_kg, mmUV, false),
+      indiaShare: norm(m.india_share_pct, mmShare, false),
+      openness: norm(m.hhi, mmHHI, true),
+      tariff: tariffScore,
+      ntm: ntmScore
+    };
+
+    let activeWeightSum = 0;
+    let weightedTotal = 0;
+    Object.keys(state.weights).forEach(k => {
+      const w = Number(state.weights[k] || 0);
+      if (critScores[k] !== null && w > 0) {
+        activeWeightSum += w;
+        weightedTotal += critScores[k] * w;
+      }
+    });
+
+    const finalScore = activeWeightSum > 0 ? weightedTotal / activeWeightSum : 0;
+    const completenessPct = Math.round((activeWeightSum / totalDeclaredWeight) * 100);
+
+    return {
+      ...m,
+      critScores,
+      effTariff,
+      ntmCnt,
+      finalScore,
+      completenessPct
+    };
+  });
+
+  scored.sort((a, b) => b.finalScore - a.finalScore);
+  scored.forEach((item, i) => { item.rank = i + 1; });
+
+  if (!state.userOverrodeTarget && scored.length > 0) {
+    state.targetMarketId = scored[0].id;
+  }
+  return scored;
+}
+
+// Compute Financial Feasibility Model
+function computeFinancials(targetMarket) {
+  const f = state.fin;
+  const mm = state.macmap[targetMarket.id] || {};
+  const effTariffPct = mm.prefPct !== "" && !Number.isNaN(Number(mm.prefPct))
+    ? Number(mm.prefPct)
+    : (mm.mfnPct !== "" && !Number.isNaN(Number(mm.mfnPct)) ? Number(mm.mfnPct) : 0);
+
+  const annualUnits = f.weeklyUnits * f.weeksPerYear;
+  const totalKg = (annualUnits * f.barWeightGrams) / 1000;
+  const totalTons = totalKg / 1000;
+  const realizedPricePerKg = f.barWeightGrams > 0 ? f.pricePerBar / (f.barWeightGrams / 1000) : 0;
+
+  const unitDuty = f.pricePerBar * (effTariffPct / 100);
+  const unitVarCost = f.cogsPerBar + f.pkgPerBar + f.logisticsPerBar + unitDuty;
+  const unitContrib = f.pricePerBar - unitVarCost;
+
+  const revenue = annualUnits * f.pricePerBar;
+  const cogsTotal = annualUnits * f.cogsPerBar;
+  const pkgTotal = annualUnits * f.pkgPerBar;
+  const logDutyTotal = annualUnits * (f.logisticsPerBar + unitDuty);
+  const totalVarCost = annualUnits * unitVarCost;
+  const grossProfit = revenue - totalVarCost;
+  const grossMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : 0;
+  const netProfit = grossProfit - f.fixedOverhead;
+  const netMarginPct = revenue > 0 ? (netProfit / revenue) * 100 : 0;
+
+  const breakEvenUnits = unitContrib > 0 ? Math.ceil(f.fixedOverhead / unitContrib) : null;
+  const breakEvenRevenue = breakEvenUnits !== null ? breakEvenUnits * f.pricePerBar : null;
+  const wcRequirement = ((totalVarCost + f.fixedOverhead) / 365) * f.wcDays;
+
+  const targetMarketTotalUSD = (targetMarket.import_value_2025_kUSD || 0) * 1000;
+  const capturedImportSharePct = targetMarketTotalUSD > 0 ? (revenue / targetMarketTotalUSD) * 100 : null;
+
+  // Adverse Stress Case
+  const sUnits = annualUnits * (1 - f.stressVolDropPct / 100);
+  const sPrice = f.pricePerBar * (1 - f.stressPriceDropPct / 100);
+  const sUnitDuty = sPrice * (effTariffPct / 100);
+  const sUnitVarCost = (f.cogsPerBar + f.pkgPerBar + f.logisticsPerBar) * (1 + f.stressCostSurgePct / 100) + sUnitDuty;
+  const sRevenue = sUnits * sPrice;
+  const sVarTotal = sUnits * sUnitVarCost;
+  const sGrossProfit = sRevenue - sVarTotal;
+  const sNetProfit = sGrossProfit - f.fixedOverhead;
+  const sGrossMarginPct = sRevenue > 0 ? (sGrossProfit / sRevenue) * 100 : 0;
+
+  return {
+    effTariffPct,
+    annualUnits,
+    totalKg,
+    totalTons,
+    realizedPricePerKg,
+    unitVarCost,
+    unitContrib,
+    revenue,
+    cogsTotal,
+    pkgTotal,
+    logDutyTotal,
+    totalVarCost,
+    grossProfit,
+    grossMarginPct,
+    netProfit,
+    netMarginPct,
+    breakEvenUnits,
+    breakEvenRevenue,
+    wcRequirement,
+    capturedImportSharePct,
+    stress: {
+      units: sUnits,
+      price: sPrice,
+      revenue: sRevenue,
+      varTotal: sVarTotal,
+      grossProfit: sGrossProfit,
+      grossMarginPct: sGrossMarginPct,
+      netProfit: sNetProfit
+    }
+  };
+}
+
+function setStep(stepNum) {
+  state.activeStep = stepNum;
+  document.querySelectorAll(".step-tab").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.step) === stepNum);
+  });
+  document.querySelectorAll(".step-panel").forEach(sec => {
+    sec.classList.toggle("hidden", sec.id !== `step-${stepNum}`);
+  });
+  renderAll();
+}
+
+function selectTargetMarket(marketId) {
+  state.targetMarketId = marketId;
+  state.userOverrodeTarget = true;
+  if (TRADE_DATA.markets.find(m => m.id === marketId)?.has_supplier_breakdown) {
+    state.supplyInspectId = marketId;
+  }
+  renderAll();
+}
+
+function resetWeights() {
+  state.weights = { ...DEFAULT_WEIGHTS };
+  state.userOverrodeTarget = false;
+  renderAll();
+}
+
+function updateFin(key, val) {
+  const num = parseFloat(val);
+  if (!Number.isNaN(num)) {
+    state.fin[key] = num;
+    renderAll();
+  }
+}
+
+function benchmarkPriceToMarket() {
+  const scored = computeScorecard();
+  const target = scored.find(m => m.id === state.targetMarketId) || scored[0];
+  if (target && target.avg_unit_value_usd_kg) {
+    const suggestedBarPrice = Number((target.avg_unit_value_usd_kg * (state.fin.barWeightGrams / 1000)).toFixed(2));
+    state.fin.pricePerBar = Math.max(0.05, suggestedBarPrice);
+    renderAll();
+  }
+}
+
+// Render Step 2 (Time Series & Top Exporters)
+function renderStep2() {
+  const tsBody = document.getElementById("tsTableBody");
+  tsBody.innerHTML = TRADE_DATA.ts_records.map(r => `
+    <tr>
+      <td><strong>${r.year}</strong></td>
+      <td class="num">${fmtNum(r.world_exports_kUSD)}</td>
+      <td class="num" style="color:var(--navy-700); font-weight:700;">${fmtNum(r.india_exports_kUSD)}</td>
+      <td class="num">${fmtNum(r.india_imports_kUSD)}</td>
+      <td class="num" style="color:var(--teal-600); font-weight:600;">+${fmtNum(r.india_balance_kUSD)}</td>
+      <td class="num">${r.india_share_pct.toFixed(2)}%</td>
+    </tr>
+  `).join("");
+
+  const expBody = document.getElementById("topExportersBody");
+  expBody.innerHTML = TRADE_DATA.top_exporters.map(e => `
+    <tr class="${e.country === 'India' ? 'row-india' : ''}">
+      <td>#${e.rank}</td>
+      <td>${e.country} ${e.country === 'India' ? '<span class="pill pill-navy">Target Origin</span>' : ''}</td>
+      <td class="num">${fmtNum(e.val_2025_kUSD)}</td>
+      <td class="num">${e.share_2025_pct.toFixed(2)}%</td>
+      <td class="num" style="color:${(e.growth_2021_2025_pct || 0) >= 0 ? 'var(--teal-600)' : 'var(--rose-600)'};">
+        ${e.growth_2021_2025_pct !== null ? (e.growth_2021_2025_pct >= 0 ? '+' : '') + e.growth_2021_2025_pct.toFixed(1) + '%' : '—'}
+      </td>
+    </tr>
+  `).join("");
+
+  // SVG Dual-Line Chart for India Exports & Imports (2016-2025)
+  const W = 760, H = 220, padL = 56, padR = 24, padT = 22, padB = 34;
+  const recs = TRADE_DATA.ts_records;
+  const maxVal = 110000;
+  const xStep = (W - padL - padR) / (recs.length - 1);
+  const yPos = v => H - padB - (v / maxVal) * (H - padT - padB);
+
+  const expPts = recs.map((r, i) => `${padL + i * xStep},${yPos(r.india_exports_kUSD)}`).join(" ");
+  const impPts = recs.map((r, i) => `${padL + i * xStep},${yPos(r.india_imports_kUSD)}`).join(" ");
+
+  let gridLines = "";
+  [0, 25000, 50000, 75000, 100000].forEach(gv => {
+    const y = yPos(gv);
+    gridLines += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
+    gridLines += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">$${gv/1000}M</text>`;
+  });
+
+  let xLabels = "";
+  let dots = "";
+  recs.forEach((r, i) => {
+    const x = padL + i * xStep;
+    const ye = yPos(r.india_exports_kUSD);
+    const yi = yPos(r.india_imports_kUSD);
+    xLabels += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#475569">${r.year}</text>`;
+    dots += `<circle cx="${x}" cy="${ye}" r="4" fill="#0d9488" /><text x="${x}" y="${ye - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${(r.india_exports_kUSD/1000).toFixed(1)}</text>`;
+    dots += `<circle cx="${x}" cy="${yi}" r="3.5" fill="#1e3a8a" />`;
+  });
+
+  document.getElementById("indiaTsChart").innerHTML = `
+    <svg class="chart" viewBox="0 0 ${W} ${H}">
+      ${gridLines}
+      <polyline fill="none" stroke="#0d9488" stroke-width="2.8" points="${expPts}" />
+      <polyline fill="none" stroke="#1e3a8a" stroke-width="2.2" stroke-dasharray="5,3" points="${impPts}" />
+      ${xLabels}
+      ${dots}
+      <rect x="${padL}" y="4" width="12" height="4" fill="#0d9488" />
+      <text x="${padL + 18}" y="9" font-size="11" font-weight="600" fill="#0f172a">India Exports ($M)</text>
+      <rect x="${padL + 145}" y="4" width="12" height="4" fill="#1e3a8a" />
+      <text x="${padL + 163}" y="9" font-size="11" font-weight="600" fill="#0f172a">India Imports ($M)</text>
+    </svg>
+  `;
+}
+
+// Render Step 3 (Shortlist)
+function renderStep3() {
+  const sortKey = document.getElementById("shortlistSort").value;
+  const list = [...TRADE_DATA.markets].sort((a, b) => {
+    const va = a[sortKey];
+    const vb = b[sortKey];
+    if (va === null && vb === null) return 0;
+    if (va === null) return 1;
+    if (vb === null) return -1;
+    return sortKey === "hhi" ? va - vb : vb - va;
+  });
+
+  document.getElementById("shortlistTableBody").innerHTML = list.map(m => `
+    <tr class="${m.id === state.targetMarketId ? 'row-selected' : ''}">
+      <td>
+        <strong>${m.name}</strong>
+        ${m.has_supplier_breakdown ? '<span class="pill pill-teal" style="margin-left:5px;">Full Detail</span>' : '<span class="pill pill-slate" style="margin-left:5px;">TS Only</span>'}
+        ${m.reconciliation_note ? `<div style="font-size:11px; color:var(--amber-600); margin-top:2px;">&#9888; ${m.reconciliation_note}</div>` : ''}
+      </td>
+      <td class="num">${fmtNum(m.import_value_2025_kUSD)}</td>
+      <td class="num">${m.import_quantity_2025_tons !== null ? fmtNum(m.import_quantity_2025_tons) : '<span style="color:#94a3b8;">N/A</span>'}</td>
+      <td class="num" style="color:${(m.growth_2021_2025_pct || 0) >= 0 ? 'var(--teal-600)' : 'var(--rose-600)'};">
+        ${m.growth_2021_2025_pct !== null ? (m.growth_2021_2025_pct >= 0 ? '+' : '') + m.growth_2021_2025_pct.toFixed(1) + '%' : '—'}
+      </td>
+      <td class="num">${m.tm_5y_growth_pct !== null ? (m.tm_5y_growth_pct >= 0 ? '+' : '') + m.tm_5y_growth_pct.toFixed(0) + '%' : '<span style="color:#94a3b8;">N/A</span>'}</td>
+      <td class="num">${m.avg_unit_value_usd_kg !== null ? '$' + m.avg_unit_value_usd_kg.toFixed(2) : '<span style="color:#94a3b8;">N/A</span>'}</td>
+      <td class="num">${fmtNum(m.india_direct_exports_2025_kUSD)}</td>
+      <td class="num">${m.india_share_pct !== null ? m.india_share_pct.toFixed(2) + '%' : '—'}</td>
+      <td class="num">${m.hhi !== null ? fmtNum(m.hhi, 0) : '<span style="color:#94a3b8;">N/A</span>'}</td>
+      <td>
+        <button class="btn ${m.id === state.targetMarketId ? 'btn-teal' : 'btn-secondary'} btn-sm" onclick="selectTargetMarket('${m.id}')">
+          ${m.id === state.targetMarketId ? 'Selected' : 'Select'}
+        </button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+// Render Step 4 (Scorecard)
+function renderStep4(scored) {
+  const slidersDiv = document.getElementById("weightSliders");
+  slidersDiv.innerHTML = Object.keys(WEIGHT_LABELS).map(k => `
+    <div class="slider-row">
+      <span style="font-size:12.5px; font-weight:600; color:var(--slate-700);">${WEIGHT_LABELS[k]}</span>
+      <input type="range" min="0" max="50" step="5" value="${state.weights[k]}" oninput="state.weights['${k}']=Number(this.value); renderAll();" />
+      <strong style="text-align:right; font-variant-numeric:tabular-nums;">${state.weights[k]}%</strong>
+    </div>
+  `).join("");
+
+  const rawSum = Object.values(state.weights).reduce((a, b) => a + Number(b || 0), 0);
+  document.getElementById("rawWeightSum").textContent = rawSum;
+
+  const fmtCell = v => v !== null && v !== undefined ? v.toFixed(1) : '<span class="pill pill-amber" style="font-size:10.5px;">Excl.</span>';
+
+  document.getElementById("scorecardTableBody").innerHTML = scored.map(m => `
+    <tr class="${m.id === state.targetMarketId ? 'row-selected' : ''}">
+      <td><strong>#${m.rank}</strong></td>
+      <td><strong>${m.name}</strong></td>
+      <td class="num" style="font-size:14px; font-weight:800; color:var(--navy-700);">${m.finalScore.toFixed(1)}</td>
+      <td>
+        <div style="display:flex; align-items:center; gap:7px; min-width:110px;">
+          <div class="bar-track"><div class="bar-fill" style="width:${m.completenessPct}%; background:${m.completenessPct >= 85 ? 'var(--teal-600)' : 'var(--amber-600)'};"></div></div>
+          <span style="font-size:11.5px; font-weight:700;">${m.completenessPct}%</span>
+        </div>
+      </td>
+      <td class="num">${fmtCell(m.critScores.size)}</td>
+      <td class="num">${fmtCell(m.critScores.growth)}</td>
+      <td class="num">${fmtCell(m.critScores.unitValue)}</td>
+      <td class="num">${fmtCell(m.critScores.indiaShare)}</td>
+      <td class="num">${fmtCell(m.critScores.openness)}</td>
+      <td class="num">${fmtCell(m.critScores.tariff)}</td>
+      <td class="num">${fmtCell(m.critScores.ntm)}</td>
+      <td>
+        <button class="btn ${m.id === state.targetMarketId ? 'btn-teal' : 'btn-secondary'} btn-sm" onclick="selectTargetMarket('${m.id}')">
+          ${m.id === state.targetMarketId ? 'Active Target' : 'Make Target'}
+        </button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+// Render Step 5 (Supply & Competitors)
+function renderStep5() {
+  const sbMarkets = TRADE_DATA.markets.filter(m => m.has_supplier_breakdown);
+  const sel = document.getElementById("supplyMarketSelect");
+  if (sel.options.length === 0) {
+    sel.innerHTML = sbMarkets.map(m => `<option value="${m.id}">${m.name} (2025 Imports: $${fmtNum(m.import_value_2025_kUSD)}k)</option>`).join("");
+  }
+  sel.value = state.supplyInspectId;
+  const m = sbMarkets.find(x => x.id === state.supplyInspectId) || sbMarkets[0];
+
+  document.getElementById("supplyMetricsRow").innerHTML = `
+    <div class="kpi-box highlight">
+      <div class="kpi-label">2025 Total Volume</div>
+      <div class="kpi-val">${fmtNum(m.import_quantity_2025_tons)} Tons</div>
+      <div class="kpi-sub">${fmtNum(m.import_quantity_2025_kg)} kg &bull; Value: $${fmtNum(m.import_value_2025_kUSD)}k</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Market Avg Unit Value</div>
+      <div class="kpi-val">$${m.avg_unit_value_usd_kg.toFixed(2)}/kg</div>
+      <div class="kpi-sub">India Mirror UV: ${m.india_unit_value_usd_kg ? '$' + m.india_unit_value_usd_kg.toFixed(2) + '/kg' : 'N/A'}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Supplier Concentration (HHI)</div>
+      <div class="kpi-val">${fmtNum(m.hhi, 0)}</div>
+      <div class="kpi-sub">Top 3 Share: ${m.top3_share_pct}% &bull; ${m.num_suppliers} Active Exporters</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">India Mirror Share (2025)</div>
+      <div class="kpi-val">${m.india_share_pct}%</div>
+      <div class="kpi-sub">Mirror Imports from India: $${fmtNum(m.india_mirror_imports_2025_kUSD)}k</div>
+    </div>
+  `;
+
+  document.getElementById("supplyReconcileBanner").innerHTML = m.reconciliation_note
+    ? `<div class="alert alert-amber"><strong>Cross-File Mirror Reconciliation:</strong> ${m.reconciliation_note}</div>`
+    : "";
+
+  document.getElementById("supplierDetailBody").innerHTML = m.top_suppliers.map((s, idx) => `
+    <tr class="${s.exporter === 'India' ? 'row-india' : ''}">
+      <td>${idx + 1}</td>
+      <td><strong>${s.exporter}</strong></td>
+      <td class="num">${fmtNum(s.value_kUSD)}</td>
+      <td class="num">${fmtNum(s.quantity_tons)}</td>
+      <td class="num">${s.unit_value_usd_kg ? '$' + s.unit_value_usd_kg.toFixed(2) : '—'}</td>
+      <td class="num"><strong>${s.share_pct}%</strong></td>
+      <td class="num">${s.growth_5y_pct !== null ? (s.growth_5y_pct >= 0 ? '+' : '') + s.growth_5y_pct + '%' : '—'}</td>
+    </tr>
+  `).join("");
+
+  // Horizontal Bar Chart SVG for Top 8 Suppliers
+  const top8 = m.top_suppliers.slice(0, 8);
+  const maxS = Math.max(...top8.map(x => x.share_pct || 0), 10);
+  const W = 460, rowH = 32, padL = 135, padR = 54, H = top8.length * rowH + 20;
+  const bars = top8.map((s, i) => {
+    const y = 10 + i * rowH;
+    const bw = ((s.share_pct || 0) / maxS) * (W - padL - padR);
+    const fill = s.exporter === "India" ? "#1e3a8a" : "#0d9488";
+    return `
+      <text x="${padL - 8}" y="${y + 16}" text-anchor="end" font-size="11.5" font-weight="${s.exporter === 'India' ? '700' : '500'}" fill="#0f172a">${s.exporter}</text>
+      <rect x="${padL}" y="${y + 4}" width="${Math.max(2, bw)}" height="18" rx="4" fill="${fill}" />
+      <text x="${padL + bw + 6}" y="${y + 17}" font-size="11" font-weight="700" fill="#334155">${s.share_pct}%</text>
+    `;
+  }).join("");
+
+  document.getElementById("supplierBarChart").innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${bars}</svg>`;
+}
+
+// Render Step 6 (MacMap Editable Table & Financial Model)
+function renderStep6(scored, targetMarket, fin) {
+  const sbMarkets = TRADE_DATA.markets.filter(m => m.has_supplier_breakdown);
+  document.getElementById("macmapTableBody").innerHTML = sbMarkets.map(m => {
+    const mm = state.macmap[m.id];
+    const hasData = mm.mfnPct !== "" || mm.prefPct !== "" || mm.ntmCount !== "";
+    return `
+      <tr class="${m.id === targetMarket.id ? 'row-selected' : ''}">
+        <td><strong>${m.name}</strong></td>
+        <td style="width:105px;">
+          <input type="number" step="0.1" min="0" max="100" placeholder="Unavailable" value="${mm.mfnPct}"
+            style="padding:5px 7px; border:1px solid var(--slate-300); border-radius:5px; width:100%;"
+            onchange="state.macmap['${m.id}'].mfnPct=this.value; renderAll();" />
+        </td>
+        <td style="width:105px;">
+          <input type="number" step="0.1" min="0" max="100" placeholder="Unavailable" value="${mm.prefPct}"
+            style="padding:5px 7px; border:1px solid var(--slate-300); border-radius:5px; width:100%;"
+            onchange="state.macmap['${m.id}'].prefPct=this.value; renderAll();" />
+        </td>
+        <td style="width:155px;">
+          <input type="text" value="${mm.regimeYear}"
+            style="padding:5px 7px; border:1px solid var(--slate-300); border-radius:5px; width:100%; font-size:12px;"
+            onchange="state.macmap['${m.id}'].regimeYear=this.value;" />
+        </td>
+        <td style="width:95px;">
+          <input type="number" step="1" min="0" max="100" placeholder="N/A" value="${mm.ntmCount}"
+            style="padding:5px 7px; border:1px solid var(--slate-300); border-radius:5px; width:100%;"
+            onchange="state.macmap['${m.id}'].ntmCount=this.value; renderAll();" />
+        </td>
+        <td>
+          <input type="text" value="${mm.ntmNote}"
+            style="padding:5px 7px; border:1px solid var(--slate-300); border-radius:5px; width:100%; font-size:12px;"
+            onchange="state.macmap['${m.id}'].ntmNote=this.value;" />
+        </td>
+        <td>
+          ${hasData ? '<span class="pill pill-teal">Active in Score</span>' : '<span class="pill pill-amber">Data unavailable</span>'}
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  // Sync Financial Inputs
+  document.getElementById("finTargetLabel").textContent = targetMarket.name;
+  const finSel = document.getElementById("finTargetSelect");
+  finSel.innerHTML = scored.map(m => `<option value="${m.id}" ${m.id === targetMarket.id ? 'selected' : ''}>#${m.rank} ${m.name} (${m.finalScore.toFixed(1)})</option>`).join("");
+
+  document.getElementById("inWeeklyUnits").value = state.fin.weeklyUnits;
+  document.getElementById("inWeeksPerYear").value = state.fin.weeksPerYear;
+  document.getElementById("inBarWeightGrams").value = state.fin.barWeightGrams;
+  document.getElementById("inPricePerBar").value = state.fin.pricePerBar;
+  document.getElementById("inCogsPerBar").value = state.fin.cogsPerBar;
+  document.getElementById("inPkgPerBar").value = state.fin.pkgPerBar;
+  document.getElementById("inLogisticsPerBar").value = state.fin.logisticsPerBar;
+  document.getElementById("inFixedOverhead").value = state.fin.fixedOverhead;
+  document.getElementById("inStressPriceDrop").value = state.fin.stressPriceDropPct;
+  document.getElementById("inStressVolDrop").value = state.fin.stressVolDropPct;
+  document.getElementById("inStressCostSurge").value = state.fin.stressCostSurgePct;
+  document.getElementById("inWcDays").value = state.fin.wcDays;
+
+  const benchText = targetMarket.avg_unit_value_usd_kg
+    ? `<strong>Unit Value Parity Check:</strong> Your export price of <strong>$${state.fin.pricePerBar.toFixed(2)}/bar</strong> (${state.fin.barWeightGrams}g) equates to <strong>$${fin.realizedPricePerKg.toFixed(2)}/kg</strong>, vs. ${targetMarket.name}'s 2025 import market average of <strong>$${targetMarket.avg_unit_value_usd_kg.toFixed(2)}/kg</strong>${targetMarket.india_unit_value_usd_kg ? ` (India mirror average: $${targetMarket.india_unit_value_usd_kg.toFixed(2)}/kg)` : ''}.`
+    : `<strong>Unit Value Parity Check:</strong> Your export price equates to <strong>$${fin.realizedPricePerKg.toFixed(2)}/kg</strong>. (2025 weight-based unit value is unavailable for ${targetMarket.name} in the uploaded files).`;
+  document.getElementById("unitPriceBenchmarkNote").innerHTML = benchText;
+
+  document.getElementById("finKpiGrid").innerHTML = `
+    <div class="kpi-box highlight">
+      <div class="kpi-label">Annual Export Revenue</div>
+      <div class="kpi-val">${fmtUSD(fin.revenue)}</div>
+      <div class="kpi-sub">${fmtNum(fin.annualUnits)} bars &bull; ${fmtNum(fin.totalTons, 1)} Tons/yr</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Base Gross Margin</div>
+      <div class="kpi-val">${fin.grossMarginPct.toFixed(1)}%</div>
+      <div class="kpi-sub">Gross Profit: ${fmtUSD(fin.grossProfit)} (Duty: ${fin.effTariffPct}%)</div>
+    </div>
+    <div class="kpi-box highlight">
+      <div class="kpi-label">Annual Net Profit (Base)</div>
+      <div class="kpi-val" style="color:${fin.netProfit >= 0 ? 'var(--teal-600)' : 'var(--rose-600)'};">${fmtUSD(fin.netProfit)}</div>
+      <div class="kpi-sub">Net Margin: ${fin.netMarginPct.toFixed(1)}% &bull; BEP: ${fin.breakEvenUnits !== null ? fmtNum(fin.breakEvenUnits) + ' bars' : 'N/A'}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Adverse Stress Net Profit</div>
+      <div class="kpi-val" style="color:${fin.stress.netProfit >= 0 ? 'var(--navy-900)' : 'var(--rose-600)'};">${fmtUSD(fin.stress.netProfit)}</div>
+      <div class="kpi-sub">Stressed Rev: ${fmtUSD(fin.stress.revenue)} (${fin.stress.grossMarginPct.toFixed(1)}% GM)</div>
+    </div>
+  `;
+
+  document.getElementById("pnlTableBody").innerHTML = `
+    <tr>
+      <td>Export Volume (Bars)</td>
+      <td class="num">${fmtNum(fin.annualUnits)}</td>
+      <td class="num">${fmtNum(fin.stress.units)}</td>
+      <td class="num">-${state.fin.stressVolDropPct}%</td>
+    </tr>
+    <tr>
+      <td>Realized Price ($ / Bar)</td>
+      <td class="num">$${state.fin.pricePerBar.toFixed(3)}</td>
+      <td class="num">$${fin.stress.price.toFixed(3)}</td>
+      <td class="num">-${state.fin.stressPriceDropPct}%</td>
+    </tr>
+    <tr>
+      <td><strong>Gross Export Revenue</strong></td>
+      <td class="num"><strong>${fmtUSD(fin.revenue)}</strong></td>
+      <td class="num"><strong>${fmtUSD(fin.stress.revenue)}</strong></td>
+      <td class="num" style="color:var(--rose-600);">${fmtUSD(fin.stress.revenue - fin.revenue)}</td>
+    </tr>
+    <tr>
+      <td>Total Variable Costs (COGS, Pkg, Freight, Duty)</td>
+      <td class="num">${fmtUSD(fin.totalVarCost)}</td>
+      <td class="num">${fmtUSD(fin.stress.varTotal)}</td>
+      <td class="num">${fmtUSD(fin.stress.varTotal - fin.totalVarCost)}</td>
+    </tr>
+    <tr>
+      <td><strong>Gross Contribution Profit</strong></td>
+      <td class="num"><strong>${fmtUSD(fin.grossProfit)}</strong></td>
+      <td class="num"><strong>${fmtUSD(fin.stress.grossProfit)}</strong></td>
+      <td class="num" style="color:var(--rose-600);">${fmtUSD(fin.stress.grossProfit - fin.grossProfit)}</td>
+    </tr>
+    <tr>
+      <td>Annual Fixed Export Overhead</td>
+      <td class="num">${fmtUSD(state.fin.fixedOverhead)}</td>
+      <td class="num">${fmtUSD(state.fin.fixedOverhead)}</td>
+      <td class="num">$0</td>
+    </tr>
+    <tr class="row-selected">
+      <td><strong>Annual Net Operating Profit</strong></td>
+      <td class="num" style="color:${fin.netProfit >= 0 ? 'var(--teal-600)' : 'var(--rose-600)'};"><strong>${fmtUSD(fin.netProfit)}</strong></td>
+      <td class="num" style="color:${fin.stress.netProfit >= 0 ? 'var(--navy-900)' : 'var(--rose-600)'};"><strong>${fmtUSD(fin.stress.netProfit)}</strong></td>
+      <td class="num" style="color:var(--rose-600);"><strong>${fmtUSD(fin.stress.netProfit - fin.netProfit)}</strong></td>
+    </tr>
+  `;
+
+  // Financial Bar Comparison SVG
+  const items = [
+    { label: "Revenue", base: fin.revenue, stress: fin.stress.revenue },
+    { label: "Var. Costs", base: fin.totalVarCost, stress: fin.stress.varTotal },
+    { label: "Gross Profit", base: Math.max(0, fin.grossProfit), stress: Math.max(0, fin.stress.grossProfit) },
+    { label: "Net Profit", base: Math.max(0, fin.netProfit), stress: Math.max(0, fin.stress.netProfit) }
+  ];
+  const maxF = Math.max(...items.flatMap(x => [x.base, x.stress]), 10000);
+  const W = 440, H = 215, padL = 48, padB = 34, padT = 24;
+  const grpW = (W - padL - 20) / items.length;
+  const barW = 28;
+  const yF = v => H - padB - (v / maxF) * (H - padT - padB);
+
+  const barsSvg = items.map((it, i) => {
+    const cx = padL + i * grpW + grpW / 2;
+    const yb = yF(it.base), ys = yF(it.stress), y0 = yF(0);
+    return `
+      <rect x="${cx - barW - 2}" y="${yb}" width="${barW}" height="${Math.max(2, y0 - yb)}" rx="3" fill="#0d9488" />
+      <text x="${cx - barW/2 - 2}" y="${yb - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">$${Math.round(it.base/1000)}k</text>
+      <rect x="${cx + 2}" y="${ys}" width="${barW}" height="${Math.max(2, y0 - ys)}" rx="3" fill="#e11d48" />
+      <text x="${cx + barW/2 + 2}" y="${ys - 5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">$${Math.round(it.stress/1000)}k</text>
+      <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${it.label}</text>
+    `;
+  }).join("");
+
+  document.getElementById("finComparisonChart").innerHTML = `
+    <svg class="chart" viewBox="0 0 ${W} ${H}">
+      <line x1="${padL}" y1="${yF(0)}" x2="${W - 12}" y2="${yF(0)}" stroke="#94a3b8" />
+      ${barsSvg}
+      <rect x="${padL}" y="4" width="10" height="10" rx="2" fill="#0d9488" />
+      <text x="${padL + 15}" y="13" font-size="11" font-weight="600" fill="#0f172a">Base Case</text>
+      <rect x="${padL + 95}" y="4" width="10" height="10" rx="2" fill="#e11d48" />
+      <text x="${padL + 110}" y="13" font-size="11" font-weight="600" fill="#0f172a">Adverse Stress Case</text>
+    </svg>
+  `;
+}
+
+// Render Step 7 (Executive Summary & Limitations)
+function renderStep7(scored, targetMarket, fin) {
+  const top3 = scored.slice(0, 3);
+  document.getElementById("planSummaryContent").innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-box highlight">
+        <div class="kpi-label">Recommended Primary Market</div>
+        <div class="kpi-val" style="font-size:18px;">${targetMarket.name}</div>
+        <div class="kpi-sub">Score: ${targetMarket.finalScore.toFixed(1)}/100 (Rank #${targetMarket.rank}) &bull; Completeness: ${targetMarket.completenessPct}%</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Runner-Up Markets</div>
+        <div class="kpi-val" style="font-size:15px;">#2 ${top3[1]?.name} (${top3[1]?.finalScore.toFixed(1)})</div>
+        <div class="kpi-sub">#3 ${top3[2]?.name} (${top3[2]?.finalScore.toFixed(1)})</div>
+      </div>
+      <div class="kpi-box highlight">
+        <div class="kpi-label">Year-1 Base Projection</div>
+        <div class="kpi-val">${fmtUSD(fin.revenue)}</div>
+        <div class="kpi-sub">Net Profit: ${fmtUSD(fin.netProfit)} (${fin.netMarginPct.toFixed(1)}% Net Margin)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Downside Stress Resilience</div>
+        <div class="kpi-val" style="color:${fin.stress.netProfit >= 0 ? 'var(--teal-600)' : 'var(--rose-600)'};">${fmtUSD(fin.stress.netProfit)}</div>
+        <div class="kpi-sub">Under -${state.fin.stressPriceDropPct}% Price / -${state.fin.stressVolDropPct}% Vol / +${state.fin.stressCostSurgePct}% Cost</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--slate-50); margin-bottom:16px;">
+      <div style="font-weight:700; font-size:14.5px; margin-bottom:8px; color:var(--navy-900);">Strategic Execution Roadmap for ${targetMarket.name} (HS 340111)</div>
+      <ol style="padding-left:20px; display:grid; gap:7px; color:var(--slate-700); font-size:13px;">
+        <li><strong>Customs &amp; ITC-HS Sub-Line Finalization:</strong> Confirm exact 8-digit Indian tariff line (${state.hs8Code}) and verify DGFT export policy &amp; RoDTEP drawback schedule prior to shipping bill generation.</li>
+        <li><strong>Competitive Price Positioning:</strong> Benchmark FOB/CIF export quote ($${state.fin.pricePerBar.toFixed(2)}/bar = $${fin.realizedPricePerKg.toFixed(2)}/kg) against ${targetMarket.name}'s 2025 import unit value average (${targetMarket.avg_unit_value_usd_kg ? '$' + targetMarket.avg_unit_value_usd_kg.toFixed(2) + '/kg' : 'N/A'}).</li>
+        <li><strong>Capacity &amp; Working Capital Allocation:</strong> Commit ${fmtNum(state.fin.weeklyUnits)} bars/week (${fmtNum(fin.totalTons, 1)} Tons/year) and secure ${fmtUSD(fin.wcRequirement)} in working capital to fund a ${state.fin.wcDays}-day cash conversion cycle.</li>
+        <li><strong>MacMap Tariff &amp; Regulatory Verification:</strong> Transcribe exact MFN/Preferential duty rates and NTM compliance requirements (labeling, ingredient registration, microbiological/cosmetic notification) from your two MacMap Word documents into Step 6A to lock in landed-duty calculations.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="border-color:#fde68a; background:#fffbeb; margin-bottom:0;">
+      <div style="font-weight:700; font-size:14.5px; margin-bottom:8px; color:#92400e;">Mandatory Limitations, Data Scope &amp; Analytical Assumptions</div>
+      <ul style="padding-left:20px; display:grid; gap:6px; color:#78350f; font-size:12.5px;">
+        <li><strong>MacMap DOCX Embedded Images:</strong> Both <code>Applied MFN &amp; Preferential Tariffs data_2026.docx</code> and <code>Non-Tarriff &amp; Regulatory requirements by country.docx</code> store all tables as embedded PNG screenshots. Unentered tariff and NTM values are flagged as unavailable and excluded via proportional weight renormalization rather than estimated.</li>
+        <li><strong>8-Digit Indian Tariff &amp; Policy Scope:</strong> <code>Indian Export tariff classification.pdf</code> reports only 6-digit ITC-HS code <code>340111</code> and omits 8-digit national lines and DGFT export policy status.</li>
+        <li><strong>RCA Non-Calculability:</strong> Revealed Comparative Advantage (RCA) is marked <em>Not calculable with available data</em> because total all-commodity export values for India and the World are not present in the uploaded datasets.</li>
+        <li><strong>Supplier Breakdown Coverage:</strong> Volume (Tons), Unit Value ($/kg), and HHI concentration are available for the 7 countries in <code>Importing Countries Supplier Breakdown.xlsx</code> (US, UK, UAE, Saudi Arabia, Singapore, Indonesia, Nepal) and unavailable for Germany, Canada, and France.</li>
+        <li><strong>Direct vs. Mirror Trade Variance:</strong> Discrepancies between India's direct export records and importer mirror statistics (e.g., Saudi Arabia and Singapore) reflect FOB vs. CIF valuation, transit re-exports, and partner reporting timing differences.</li>
+      </ul>
+    </div>
+  `;
+}
+
+// Update Persistent Right-Side Summary Panel
+function renderSidebar(targetMarket, fin) {
+  document.getElementById("asideTargetName").textContent = targetMarket.name;
+  document.getElementById("asideTargetRank").textContent = `Rank #${targetMarket.rank} • Score: ${targetMarket.finalScore.toFixed(1)} / 100`;
+  document.getElementById("asideCompleteness").textContent = `${targetMarket.completenessPct}% of weights active`;
+  document.getElementById("asideMarketImports").textContent = targetMarket.import_value_2025_kUSD ? `$${fmtNum(targetMarket.import_value_2025_kUSD)}k` : "—";
+  document.getElementById("asideMarketUV").textContent = targetMarket.avg_unit_value_usd_kg ? `$${targetMarket.avg_unit_value_usd_kg.toFixed(2)} / kg` : "N/A";
+  document.getElementById("asideAnnualVol").textContent = `${fmtNum(fin.annualUnits)} bars (${fmtNum(fin.totalTons, 1)} t)`;
+  document.getElementById("asidePriceKg").textContent = `$${fin.realizedPricePerKg.toFixed(2)} / kg ($${state.fin.pricePerBar.toFixed(2)}/bar)`;
+  document.getElementById("asideRevenue").textContent = fmtUSD(fin.revenue);
+  document.getElementById("asideGrossMargin").textContent = `${fin.grossMarginPct.toFixed(1)}% (${fmtUSD(fin.grossProfit)})`;
+  document.getElementById("asideNetProfit").textContent = fmtUSD(fin.netProfit);
+  document.getElementById("asideBreakEven").textContent = fin.breakEvenUnits !== null ? `${fmtNum(fin.breakEvenUnits)} bars/yr` : "Unprofitable";
+  document.getElementById("asideWcNeed").textContent = fmtUSD(fin.wcRequirement);
+  document.getElementById("asideStressRev").textContent = fmtUSD(fin.stress.revenue);
+  document.getElementById("asideStressProfit").textContent = fmtUSD(fin.stress.netProfit);
+}
+
+function renderAll() {
+  const scored = computeScorecard();
+  const targetMarket = scored.find(m => m.id === state.targetMarketId) || scored[0];
+  const fin = computeFinancials(targetMarket);
+
+  renderStep2();
+  renderStep3();
+  renderStep4(scored);
+  renderStep5();
+  renderStep6(scored, targetMarket, fin);
+  renderStep7(scored, targetMarket, fin);
+  renderSidebar(targetMarket, fin);
+}
+
+// Export Scorecard CSV
+function exportScorecardCSV() {
+  const scored = computeScorecard();
+  const headers = [
+    "Rank", "Market", "Weighted_Score_100", "Data_Completeness_Pct",
+    "Imports_2025_kUSD", "Imports_2025_Tons", "Growth_2021_2025_Pct",
+    "Avg_Unit_Value_USD_kg", "India_Direct_Exports_2025_kUSD",
+    "India_Share_Pct", "HHI", "MFN_Tariff_Pct", "Pref_Tariff_Pct", "NTM_Count"
+  ];
+  const rows = scored.map(m => {
+    const mm = state.macmap[m.id] || {};
+    return [
+      m.rank,
+      `"${m.name}"`,
+      m.finalScore.toFixed(2),
+      m.completenessPct,
+      m.import_value_2025_kUSD ?? "",
+      m.import_quantity_2025_tons ?? "",
+      m.growth_2021_2025_pct ?? "",
+      m.avg_unit_value_usd_kg ?? "",
+      m.india_direct_exports_2025_kUSD ?? "",
+      m.india_share_pct ?? "",
+      m.hhi ?? "",
+      mm.mfnPct || "Data unavailable",
+      mm.prefPct || "Data unavailable",
+      mm.ntmCount || "Data unavailable"
+    ].join(",");
+  });
+  const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "HS340111_India_Export_Market_Scorecard.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Export Full Markdown Report
+function exportPlanMarkdown() {
+  const scored = computeScorecard();
+  const targetMarket = scored.find(m => m.id === state.targetMarketId) || scored[0];
+  const fin = computeFinancials(targetMarket);
+
+  const md = [
+    `# India Toilet Soap Export Strategy & Financial Feasibility Plan (HS 340111)`,
+    ``,
+    `**Product Classification:** ITC-HS 340111 — Cosmetics and Toiletries (Soap bars/cakes for toilet use, incl. medicated products)`,
+    `**Working 8-Digit Sub-Line:** ${state.hs8Code}`,
+    `**Product Positioning:** ${state.productNote}`,
+    `**Selected Primary Target Market:** ${targetMarket.name} (Rank #${targetMarket.rank}, Score: ${targetMarket.finalScore.toFixed(1)}/100, Data Completeness: ${targetMarket.completenessPct}%)`,
+    ``,
+    `## 1. India Competitive Baseline (HS 340111, 2016–2025)`,
+    `- **2025 India Exports:** $98,132k (+37.33% vs 2021; +8.25% CAGR)`,
+    `- **2025 Global Export Rank & Share:** #13 globally with 2.52% of World exports ($3,889,554k)`,
+    `- **2025 India Trade Balance:** +$86,164k surplus (Imports: $11,968k)`,
+    `- **Revealed Comparative Advantage (RCA):** Not calculable with available data (total all-product exports absent)`,
+    ``,
+    `## 2. Multi-Criteria Market Scorecard Ranking`,
+    `| Rank | Market | Score (/100) | Completeness | 2025 Imports (kUSD) | 2021–25 Growth | Avg UV ($/kg) | India Share | HHI |`,
+    `|---:|---|---:|---:|---:|---:|---:|---:|---:|`,
+    ...scored.map(m => `| #${m.rank} | ${m.name} | ${m.finalScore.toFixed(1)} | ${m.completenessPct}% | ${fmtNum(m.import_value_2025_kUSD)} | ${m.growth_2021_2025_pct !== null ? m.growth_2021_2025_pct.toFixed(1) + '%' : 'N/A'} | ${m.avg_unit_value_usd_kg !== null ? '$' + m.avg_unit_value_usd_kg.toFixed(2) : 'N/A'} | ${m.india_share_pct !== null ? m.india_share_pct.toFixed(2) + '%' : 'N/A'} | ${m.hhi !== null ? fmtNum(m.hhi, 0) : 'N/A'} |`),
+    ``,
+    `## 3. Financial Feasibility Model — ${targetMarket.name}`,
+    `- **Annual Export Volume:** ${fmtNum(fin.annualUnits)} bars (${fmtNum(fin.totalTons, 2)} Tons / ${fmtNum(fin.totalKg)} kg at ${state.fin.barWeightGrams}g/bar)`,
+    `- **Export Selling Price:** $${state.fin.pricePerBar.toFixed(2)}/bar ($${fin.realizedPricePerKg.toFixed(2)}/kg)`,
+    `- **Base Annual Revenue:** ${fmtUSD(fin.revenue)}`,
+    `- **Base Gross Profit & Margin:** ${fmtUSD(fin.grossProfit)} (${fin.grossMarginPct.toFixed(1)}%)`,
+    `- **Annual Fixed Overhead:** ${fmtUSD(state.fin.fixedOverhead)}`,
+    `- **Base Annual Net Profit:** ${fmtUSD(fin.netProfit)} (${fin.netMarginPct.toFixed(1)}% Net Margin)`,
+    `- **Break-Even Volume:** ${fin.breakEvenUnits !== null ? fmtNum(fin.breakEvenUnits) + ' bars/year' : 'N/A'}`,
+    `- **Working Capital Requirement (${state.fin.wcDays} days):** ${fmtUSD(fin.wcRequirement)}`,
+    `- **Adverse Stress Case (-${state.fin.stressPriceDropPct}% Price, -${state.fin.stressVolDropPct}% Vol, +${state.fin.stressCostSurgePct}% Cost):** Stressed Revenue ${fmtUSD(fin.stress.revenue)}, Stressed Net Profit ${fmtUSD(fin.stress.netProfit)}`,
+    ``,
+    `## 4. Limitations and Assumptions`,
+    `1. **MacMap Tariffs & NTMs:** Both uploaded Word documents contain embedded PNG screenshots only. Unentered tariff and NTM values are flagged as unavailable and excluded via proportional weight renormalization.`,
+    `2. **8-Digit Indian Classification & Policy:** Indian Export tariff classification.pdf provides 6-digit code 340111 only; 8-digit national tariff lines and DGFT export policy status require separate verification.`,
+    `3. **RCA:** Not calculable with available data due to absence of total all-commodity export figures.`,
+    `4. **Direct vs. Mirror Trade Data:** Variances between India direct export statistics and partner mirror import statistics reflect CIF/FOB valuation and reporting differences.`
+  ].join("\n");
+
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `HS340111_Export_Plan_${targetMarket.name.replace(/\s+/g, "_")}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
